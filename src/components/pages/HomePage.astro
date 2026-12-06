@@ -40,7 +40,7 @@ const supportHref = `${href(routes[lang].privacy)}#support`;
 
         <p class="hero__note">
           <Icon name="spark" />
-          <span>{t.home.testFlightNote}</span>
+          <span>{isTestFlightLive ? t.home.testFlightLiveNote : t.home.testFlightNote}</span>
         </p>
       </div>
 

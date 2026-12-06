@@ -31,6 +31,7 @@ export type Copy = {
     primaryCta: string;
     secondaryCta: string;
     testFlightNote: string;
+    testFlightLiveNote: string;
     exampleLabel: string;
     exampleYouLabel: string;
     exampleAssistantLabel: string;
@@ -162,6 +163,7 @@ const en: Copy = {
     primaryCta: "Explore the beta",
     secondaryCta: "See how it works",
     testFlightNote: "TestFlight is coming soon. No invite link is public yet.",
+    testFlightLiveNote: "The TestFlight beta is open. Join from the beta guide.",
     exampleLabel: "Example conversation",
     exampleYouLabel: "You:",
     exampleAssistantLabel: "OrationMail:",
@@ -427,6 +429,7 @@ const es: Copy = {
     secondaryCta: "Cómo funciona",
     testFlightNote:
       "TestFlight estará disponible próximamente. Aún no hay un enlace de invitación público.",
+    testFlightLiveNote: "La beta de TestFlight está abierta. Únete desde la guía de la beta.",
     exampleLabel: "Conversación de ejemplo",
     exampleYouLabel: "Tú:",
     exampleAssistantLabel: "OrationMail:",
