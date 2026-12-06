@@ -125,6 +125,7 @@ test("privacy pages state sovereign AI and deletion commitments", async ({
     for (const term of item.terms) {
       expect(body, `${item.path} should mention "${term}"`).toContain(term);
     }
+    expect(body).not.toContain("static");
     expect(
       await page.locator('a[href^="mailto:contact@orationmail.com"]').count(),
     ).toBeGreaterThan(0);

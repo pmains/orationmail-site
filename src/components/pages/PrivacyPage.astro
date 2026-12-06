@@ -17,7 +17,6 @@ const deletionSubject =
     : "Solicitud de eliminación de datos de OrationMail";
 const deletionMailto = `${supportMailto}?subject=${encodeURIComponent(deletionSubject)}`;
 const sections = [
-  { id: "website", label: t.privacy.websiteHeading },
   { id: "sovereign-ai", label: t.privacy.sovereignHeading },
   { id: "beta", label: t.privacy.betaHeading },
   { id: "forget", label: t.privacy.forgetHeading },
@@ -48,11 +47,6 @@ const sections = [
   <div class="shell page-body">
     <div class="content-grid">
       <div class="content-main prose">
-        <section id="website" aria-labelledby="website-title">
-          <h2 id="website-title">{t.privacy.websiteHeading}</h2>
-          {t.privacy.websiteBody.map((paragraph) => <p>{paragraph}</p>)}
-        </section>
-
         <section id="sovereign-ai" aria-labelledby="sovereign-title">
           <div class="privacy-promise">
             <h2 id="sovereign-title">{t.privacy.sovereignHeading}</h2>

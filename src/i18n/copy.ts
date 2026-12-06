@@ -103,8 +103,6 @@ export type Copy = {
     h1: string;
     lede: string;
     updated: string;
-    websiteHeading: string;
-    websiteBody: string[];
     sovereignHeading: string;
     sovereignBody: string;
     sovereignPoints: string[];
@@ -359,12 +357,6 @@ const en: Copy = {
     h1: "Plain-language privacy and support.",
     lede: "OrationMail uses sovereign AI to help you talk to your email. This page explains where your data lives, how to have it deleted, and how to reach us.",
     updated: "Last updated: December 5, 2026",
-    websiteHeading: "This website",
-    websiteBody: [
-      "This is a static website. It has no login, no analytics, no cookies, and no live connection to the OrationMail app backend.",
-      "It does not collect form submissions or email addresses. The hosting provider may process standard technical request logs under its own privacy policy.",
-      "The site uses system fonts and does not load third-party scripts, fonts, or trackers.",
-    ],
     sovereignHeading: "Sovereign AI. Your data stays yours.",
     sovereignBody: "OrationMail uses sovereign AI to read and answer your email.",
     sovereignPoints: [
@@ -410,7 +402,7 @@ const en: Copy = {
   footer: {
     tagline: "Voice-first email for iPhone.",
     navLabel: "Footer",
-    note: "This site is static. No analytics, no login, no backend.",
+    note: "Sovereign AI. Your data stays yours.",
     copyright: "© 2026 OrationMail.",
   },
   notFound: {
@@ -642,12 +634,6 @@ const es: Copy = {
     h1: "Privacidad y soporte en lenguaje claro.",
     lede: "OrationMail usa IA soberana para ayudarte a hablar con tu correo. Esta página explica dónde están tus datos, cómo pedir que se eliminen y cómo contactarnos.",
     updated: "Última actualización: 5 de diciembre de 2026",
-    websiteHeading: "Este sitio web",
-    websiteBody: [
-      "Es un sitio estático. No tiene inicio de sesión, analíticas, cookies ni conexión en vivo con el backend de OrationMail.",
-      "No recopila formularios ni direcciones de correo. El proveedor de alojamiento puede procesar registros técnicos estándar de solicitudes según su propia política de privacidad.",
-      "El sitio usa fuentes del sistema y no carga scripts, fuentes ni rastreadores de terceros.",
-    ],
     sovereignHeading: "IA soberana. Tus datos son tuyos.",
     sovereignBody: "OrationMail usa IA soberana para leer y responder a tu correo.",
     sovereignPoints: [
@@ -693,7 +679,7 @@ const es: Copy = {
   footer: {
     tagline: "Correo por voz para iPhone.",
     navLabel: "Pie de página",
-    note: "Este sitio es estático. Sin analíticas, sin inicio de sesión, sin backend.",
+    note: "IA soberana. Tus datos son tuyos.",
     copyright: "© 2026 OrationMail.",
   },
   notFound: {
