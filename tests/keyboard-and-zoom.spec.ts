@@ -1,13 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const paths = [
-  "/",
-  "/beta/",
-  "/privacy/",
-  "/es/",
-  "/es/beta/",
-  "/es/privacidad/",
-];
+const paths = ["/", "/privacy/", "/es/", "/es/privacidad/"];
 
 type FocusInfo = {
   tag: string;

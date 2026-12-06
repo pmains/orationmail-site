@@ -16,7 +16,7 @@ npm run validate:html
 | --- | --- |
 | Astro/TypeScript diagnostics | Pass (0 errors, 0 warnings) |
 | HTML validation | Pass |
-| axe WCAG 2.2 A/AA, six pages | Pass (0 violations) |
+| axe WCAG 2.2 A/AA, four pages | Pass (0 violations) |
 | Keyboard order and visible focus | Pass |
 | Skip link visibility and target focus | Pass |
 | 44px minimum targets (header, footer, language, local nav, buttons) | Pass |
@@ -26,17 +26,14 @@ npm run validate:html
 | No third-party requests | Pass |
 | Internal links resolve | Pass |
 | Required English/Spanish copy and examples | Pass |
-| TestFlight remains unlinked while URL is empty | Pass |
 | Gmail, Hotmail, and AOL absent from provider content | Pass |
-| Live GitHub Pages deployment, six pages, axe WCAG 2.2 AA | Pass |
+| Live GitHub Pages deployment, four pages, axe WCAG 2.2 AA | Pass |
 
 The Playwright suite covers:
 
 - `/`
-- `/beta/`
 - `/privacy/`
 - `/es/`
-- `/es/beta/`
 - `/es/privacidad/`
 
 Screenshots at 200% text are written to `test-results/zoom-200-*.png` during the
@@ -59,18 +56,17 @@ physical iPhone before the beta is described as VoiceOver-verified.
 ### Website tasks
 
 1. Open the English homepage. Swipe through the page. Confirm the skip link,
-   brand, primary navigation, language switcher, headline, three steps, beta
-   status, and footer are announced in a logical order.
+   brand, primary navigation, language switcher, headline, three steps, and
+   footer are announced in a logical order.
 2. Activate the language switcher and confirm the Spanish page is announced in
    Spanish and the current language is identified.
 3. Use the rotor to navigate by headings. Confirm one `h1`, logical `h2`/`h3`
    order, and no skipped levels that make the page hard to scan.
 4. Use the rotor to navigate by links. Confirm link names are descriptive out of
-   context ("Read the beta guide", not "Read more").
-5. Open the beta page. Confirm **Coming soon** and **Invite-only** are announced,
-   and that the page does not present a public sign-up or access-request path.
-6. Open the privacy page. Confirm the support email link is announced and opens
-   a compose window.
+   context ("Privacy and support", not "Read more").
+5. Open the privacy page. Confirm the contact email link is announced and opens
+   a compose window, and that the sovereign-AI and deletion sections are
+   reachable in heading order.
 
 ### Beta app tasks
 

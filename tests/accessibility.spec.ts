@@ -1,11 +1,5 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { isTestFlightLive } from "../src/config";
-
-const testFlightStatus = {
-  en: isTestFlightLive ? "Join the beta" : "Coming soon",
-  es: isTestFlightLive ? "Unirse a la beta" : "Próximamente",
-};
 
 type PageCase = {
   path: string;
@@ -20,15 +14,8 @@ const pageCases: PageCase[] = [
     path: "/",
     lang: "en",
     h1: "Find, hear, and reply to email by voice.",
-    status: testFlightStatus.en,
+    status: "Voice-first email for iPhone",
     name: "English home",
-  },
-  {
-    path: "/beta/",
-    lang: "en",
-    h1: "Talk to your email.",
-    status: testFlightStatus.en,
-    name: "English beta",
   },
   {
     path: "/privacy/",
@@ -41,15 +28,8 @@ const pageCases: PageCase[] = [
     path: "/es/",
     lang: "es",
     h1: "Encuentra, escucha y responde correos con la voz.",
-    status: testFlightStatus.es,
+    status: "Correo por voz para iPhone",
     name: "Spanish home",
-  },
-  {
-    path: "/es/beta/",
-    lang: "es",
-    h1: "Habla con tu correo.",
-    status: testFlightStatus.es,
-    name: "Spanish beta",
   },
   {
     path: "/es/privacidad/",
@@ -113,27 +93,6 @@ for (const pageCase of pageCases) {
   });
 }
 
-test("beta pages lead with product and an invite-only boundary", async ({
-  page,
-}) => {
-  const cases = [
-    { path: "/beta/", h1: "talk to your email", invite: /invitation-only/ },
-    {
-      path: "/es/beta/",
-      h1: "habla con tu correo",
-      invite: /solo por invitación/,
-    },
-  ];
-
-  for (const item of cases) {
-    await page.goto(item.path);
-    const body = (await page.locator("body").innerText()).toLowerCase();
-    expect(body).toContain(item.h1);
-    expect(body).toMatch(item.invite);
-    expect(body).not.toMatch(/synthetic|sintético|dummy/);
-  }
-});
-
 test("privacy pages state sovereign AI and deletion commitments", async ({
   page,
 }) => {
@@ -180,25 +139,6 @@ test("homepage uses the required examples and three steps", async ({ page }) => 
   await expect(body).toContainText("Ask");
   await expect(body).toContainText("Listen");
   await expect(body).toContainText("Reply");
-});
-
-test(`TestFlight link state is ${isTestFlightLive ? "live" : "coming soon"}`, async ({
-  page,
-}) => {
-  for (const path of ["/", "/beta/", "/es/", "/es/beta/"]) {
-    await page.goto(path);
-    const testFlightLinks = await page
-      .locator('a[href^="https://testflight.apple.com"]')
-      .count();
-
-    if (isTestFlightLive) {
-      expect(testFlightLinks, `Missing TestFlight link on ${path}`).toBe(1);
-    } else {
-      expect(testFlightLinks, `Unexpected TestFlight link on ${path}`).toBe(0);
-      const externalLinks = await page.locator('a[href^="http"]').count();
-      expect(externalLinks, `Unexpected external link on ${path}`).toBe(0);
-    }
-  }
 });
 
 test("language switcher moves between matching pages", async ({ page }) => {

@@ -1,9 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Icon from "../Icon.astro";
-import TestFlightBadge from "../TestFlightBadge.astro";
 import Waveform from "../Waveform.astro";
-import { isTestFlightLive, siteConfig } from "../../config";
 import { copy } from "../../i18n/copy";
 import { href, routes, type Lang } from "../../i18n/routes";
 
@@ -30,18 +28,13 @@ const supportHref = `${href(routes[lang].privacy)}#support`;
         <p class="hero__lede">{t.home.lede}</p>
 
         <div class="hero__actions">
-          <a class="button button--primary" href={href(routes[lang].beta)}>
+          <a class="button button--primary" href="#how-it-works">
             {t.home.primaryCta}
           </a>
-          <a class="button button--secondary" href="#how-it-works">
+          <a class="button button--secondary" href={href(routes[lang].privacy)}>
             {t.home.secondaryCta}
           </a>
         </div>
-
-        <p class="hero__note">
-          <Icon name="spark" />
-          <span>{isTestFlightLive ? t.home.testFlightLiveNote : t.home.testFlightNote}</span>
-        </p>
       </div>
 
       <aside class="chat-card" aria-label={t.home.exampleLabel}>
@@ -140,53 +133,6 @@ const supportHref = `${href(routes[lang].privacy)}#support`;
     </div>
   </section>
 
-  <section class="section section--paper-deep" aria-labelledby="beta-title">
-    <div class="shell">
-      <div class="section__head">
-        <p class="eyebrow">{t.home.betaEyebrow}</p>
-        <h2 id="beta-title">{t.home.betaHeading}</h2>
-        <p>{t.home.betaLede}</p>
-      </div>
-
-      <div class="beta-grid">
-        <article class="beta-card beta-card--dark">
-          <div class="beta-card__top">
-            <h3>{t.home.testFlightTitle}</h3>
-            <TestFlightBadge lang={lang} />
-          </div>
-          <p>{isTestFlightLive ? t.beta.statusLiveBody : t.home.testFlightBody}</p>
-        </article>
-
-        <article class="beta-card">
-          <div class="beta-card__top">
-            <h3>{t.home.privateBetaTitle}</h3>
-            <span class="pill pill--outline">{t.beta.inviteOnly}</span>
-          </div>
-          <p>{t.home.privateBetaBody}</p>
-        </article>
-
-        <article class="beta-card">
-          <div class="beta-card__top">
-            <h3>{t.home.providerTitle}</h3>
-            <span class="pill pill--outline">{t.home.providerLabel}</span>
-          </div>
-          <p>{t.home.providerBody}</p>
-          <ul class="provider-list">
-            {siteConfig.supportedProviders.map((provider) => (
-              <li>{provider}</li>
-            ))}
-          </ul>
-        </article>
-      </div>
-
-      <p class="section__cta">
-        <a class="button button--primary" href={href(routes[lang].beta)}>
-          {t.home.betaCta}
-        </a>
-      </p>
-    </div>
-  </section>
-
   <section class="section" aria-labelledby="final-title">
     <div class="shell">
       <div class="cta-panel">
@@ -195,7 +141,7 @@ const supportHref = `${href(routes[lang].privacy)}#support`;
           <p>{t.home.finalBody}</p>
         </div>
         <div class="cta-panel__actions">
-          <a class="button button--primary" href={href(routes[lang].beta)}>
+          <a class="button button--primary" href="#how-it-works">
             {t.home.finalPrimary}
           </a>
           <a class="button button--secondary" href={href(routes[lang].privacy)}>

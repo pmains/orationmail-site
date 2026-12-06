@@ -13,7 +13,6 @@ JavaScript, no login, no analytics, and no live backend dependency.
 | English | Spanish | Purpose |
 | --- | --- | --- |
 | `/` | `/es/` | Homepage and three-step voice workflow |
-| `/beta/` | `/es/beta/` | TestFlight status, installation, and test tasks |
 | `/privacy/` | `/es/privacidad/` | Short privacy and support page |
 | `/404.html` | — | Bilingual not-found page |
 
@@ -42,29 +41,13 @@ Most public copy lives in one place:
 
 - `src/i18n/copy.ts` — English and Spanish strings, metadata, headings, and all
   page copy.
-- `src/config.ts` — TestFlight URL, support email, and the supported-provider
-  list.
+- `src/config.ts` — public contact email and site name.
 - `src/i18n/routes.ts` — English and Spanish route paths.
 - `src/styles/global.css` — layout, color, focus, spacing, and responsive
   behavior.
 
-Do not put beta test addresses, app passwords, API keys, or other credentials in
-this repository. The site is public and static. The beta is deliberately
-invitation-only; do not add a public sign-up or access-request form.
-
-## The TestFlight link is updated in one place
-
-Open `src/config.ts` and set:
-
-```ts
-testFlightInviteUrl: "",
-```
-
-Leave it empty while TestFlight is unapproved. Every TestFlight call-to-action
-then renders **Coming soon** (or **Próximamente**) and no external link is
-created. After Apple approves the invite link, paste the exact `https://` URL
-here. The homepage badge, beta hero status, and beta sidebar all update from that
-one value. A non-HTTPS value fails the build.
+Do not put test addresses, app passwords, API keys, or other credentials in this
+repository. The site is public and static.
 
 ## Logo and brand assets
 
@@ -85,8 +68,7 @@ changes, replace `src/components/BrandMark.astro` and the files in
 ## Supported providers
 
 The configured real-mail pilot supports **Private Email** only. Gmail, Hotmail,
-and AOL are deliberately omitted while they remain in pilot development. The
-private beta uses a test setup and does not require a provider account.
+and AOL are deliberately omitted while they remain in pilot development.
 
 ## Accessibility
 
@@ -106,7 +88,7 @@ The site was built for blind and low-vision visitors:
 Run the automated checks:
 
 ```sh
-npm test          # build + Playwright + axe on all six pages
+npm test          # build + Playwright + axe on all four pages
 npm run check     # Astro/TypeScript diagnostics
 npm run validate:html
 ```

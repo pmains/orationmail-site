@@ -3,14 +3,14 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Icon from "../Icon.astro";
 import { siteConfig } from "../../config";
 import { copy } from "../../i18n/copy";
-import { href, routes, type Lang } from "../../i18n/routes";
+import type { Lang } from "../../i18n/routes";
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = copy[lang];
-const supportMailto = `mailto:${siteConfig.supportEmail}`;
+const supportMailto = `mailto:${siteConfig.contactEmail}`;
 const deletionSubject =
   lang === "en"
     ? "OrationMail data deletion request"
@@ -92,7 +92,7 @@ const sections = [
             </a>
           </p>
           <p>
-            <a href={supportMailto}>{siteConfig.supportEmail}</a>
+            <a href={supportMailto}>{siteConfig.contactEmail}</a>
           </p>
         </section>
 
@@ -122,7 +122,7 @@ const sections = [
             </a>
           </p>
           <p>
-            <a href={supportMailto}>{siteConfig.supportEmail}</a>
+            <a href={supportMailto}>{siteConfig.contactEmail}</a>
           </p>
           <p>{t.privacy.supportResponse}</p>
         </section>
@@ -142,14 +142,6 @@ const sections = [
             ))}
           </ul>
         </nav>
-
-        <div class="side-card">
-          <h2>{t.nav.beta}</h2>
-          <p>{t.beta.lede}</p>
-          <a class="button button--secondary" href={href(routes[lang].beta)}>
-            {t.home.betaCta}
-          </a>
-        </div>
 
         <div class="side-card support-card">
           <h2>{t.privacy.supportHeading}</h2>

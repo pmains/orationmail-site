@@ -168,8 +168,8 @@ const en: Copy = {
     eyebrow: "Voice-first email for iPhone",
     h1: "Find, hear, and reply to email by voice.",
     lede: "OrationMail turns your inbox into a conversation. Ask a question, listen to a short answer, then dictate a reply and confirm it out loud.",
-    primaryCta: "Explore the beta",
-    secondaryCta: "See how it works",
+    primaryCta: "See how it works",
+    secondaryCta: "Privacy and support",
     testFlightNote:
       "TestFlight is coming soon. The beta is invitation-only.",
     testFlightLiveNote:
@@ -248,8 +248,8 @@ const en: Copy = {
     betaCta: "See the beta details",
     finalHeading: "Ready to hear your inbox?",
     finalBody:
-      "Start with the beta guide, or read how OrationMail handles privacy and support.",
-    finalPrimary: "Read the beta guide",
+      "See how the voice workflow works, or read how OrationMail handles privacy and support.",
+    finalPrimary: "See how it works",
     finalSecondary: "Privacy and support",
   },
   beta: {
@@ -454,8 +454,8 @@ const es: Copy = {
     eyebrow: "Correo por voz para iPhone",
     h1: "Encuentra, escucha y responde correos con la voz.",
     lede: "OrationMail convierte tu bandeja de entrada en una conversación. Haz una pregunta, escucha una respuesta breve y dicta una respuesta para confirmarla en voz alta.",
-    primaryCta: "Conoce la beta",
-    secondaryCta: "Cómo funciona",
+    primaryCta: "Cómo funciona",
+    secondaryCta: "Privacidad y soporte",
     testFlightNote:
       "TestFlight estará disponible próximamente. La beta es solo por invitación.",
     testFlightLiveNote:
@@ -534,8 +534,8 @@ const es: Copy = {
     betaCta: "Ver los detalles de la beta",
     finalHeading: "¿Listo para escuchar tu bandeja?",
     finalBody:
-      "Empieza por la guía de la beta o lee cómo OrationMail trata la privacidad y el soporte.",
-    finalPrimary: "Leer la guía de la beta",
+      "Mira cómo funciona el flujo de voz o lee cómo OrationMail trata la privacidad y el soporte.",
+    finalPrimary: "Cómo funciona",
     finalSecondary: "Privacidad y soporte",
   },
   beta: {
