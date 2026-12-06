@@ -106,21 +106,15 @@ export type Copy = {
     sovereignHeading: string;
     sovereignBody: string;
     sovereignPoints: string[];
-    betaHeading: string;
-    betaBody: string[];
     forgetHeading: string;
     forgetBody: string;
     forgetCta: string;
-    realMailHeading: string;
-    realMailBody: string[];
     dontHeading: string;
     dontItems: string[];
     supportHeading: string;
     supportBody: string[];
     supportEmailLabel: string;
     supportResponse: string;
-    changesHeading: string;
-    changesBody: string;
   };
   footer: {
     tagline: string;
@@ -364,40 +358,23 @@ const en: Copy = {
       "Your email and personal data stay on our servers.",
       "They are never shared with Microsoft, Google, Amazon, or any other company.",
     ],
-    betaHeading: "The private beta",
-    betaBody: [
-      "The beta is invitation-only. There is no public sign-up, and we are not accepting access requests.",
-      "Invited testers use a separate test setup provided with their invitation. It is not a public mailbox service, and practice replies are not delivered to real people.",
-      "You do not need to connect a real email account for the beta.",
-      "Beta test data is handled under the same privacy commitments described on this page.",
-      "TestFlight invites and app distribution are handled by Apple. Apple’s privacy policy applies to TestFlight.",
-    ],
     forgetHeading: "Your right to be forgotten",
     forgetBody:
       "We respect your right to be forgotten. Ask us to delete your data at any time, and we will remove the data we hold for you and confirm when it is done.",
     forgetCta: "Request data deletion",
-    realMailHeading: "The real-mail pilot",
-    realMailBody: [
-      "The separate real-mail pilot is read-only and supports Private Email only. It is not the private beta described on this site.",
-      "Do not connect a mailbox until the app identifies that provider as supported.",
-    ],
     dontHeading: "What we do not do",
     dontItems: [
       "We do not sell email or personal data.",
-      "We do not show ads in the beta.",
+      "We do not show ads in OrationMail.",
       "We never ask for your email password or app password by email.",
     ],
     supportHeading: "Contact",
     supportBody: [
-      "Email us for privacy questions, accessibility help, beta support, or data deletion requests. Include your iPhone model, iOS version, and what you expected to happen.",
-      "Support cannot provide beta access. The beta is limited to invited testers.",
+      "Email us for privacy questions, accessibility help, or data deletion requests. Include your iPhone model, iOS version, and what you expected to happen.",
       "Never send passwords, app passwords, or real email contents. We will not ask for them.",
     ],
     supportEmailLabel: "Email OrationMail",
     supportResponse: "We aim to reply within a few business days.",
-    changesHeading: "Changes",
-    changesBody:
-      "We will update this page when our practices change. The date at the top shows the latest revision.",
   },
   footer: {
     tagline: "Voice-first email for iPhone.",
@@ -641,40 +618,23 @@ const es: Copy = {
       "Tu correo y tus datos personales se quedan en nuestros servidores.",
       "Nunca se comparten con Microsoft, Google, Amazon ni ninguna otra empresa.",
     ],
-    betaHeading: "La beta privada",
-    betaBody: [
-      "La beta es solo por invitación. No hay registro público y no aceptamos solicitudes de acceso.",
-      "Los probadores invitados usan un entorno de prueba separado que se proporciona con la invitación. No es un servicio público de correo y las respuestas de práctica no se entregan a personas reales.",
-      "No necesitas conectar una cuenta de correo real para la beta.",
-      "Los datos de prueba de la beta se tratan con los mismos compromisos de privacidad que se describen en esta página.",
-      "Las invitaciones y la distribución por TestFlight las gestiona Apple. Se aplica la política de privacidad de Apple.",
-    ],
     forgetHeading: "Tu derecho al olvido",
     forgetBody:
       "Respetamos tu derecho al olvido. Pídenos que eliminemos tus datos en cualquier momento y eliminaremos los datos que tengamos sobre ti; confirmaremos cuándo se ha hecho.",
     forgetCta: "Solicitar eliminación de datos",
-    realMailHeading: "El piloto con correo real",
-    realMailBody: [
-      "El piloto separado con correo real es de solo lectura y solo admite Private Email. No es la beta privada que se describe en este sitio.",
-      "No conectes un buzón hasta que la app indique que ese proveedor es compatible.",
-    ],
     dontHeading: "Lo que no hacemos",
     dontItems: [
       "No vendemos correo ni datos personales.",
-      "No mostramos anuncios en la beta.",
+      "No mostramos anuncios en OrationMail.",
       "Nunca pedimos tu contraseña de correo ni tu contraseña de aplicación por correo electrónico.",
     ],
     supportHeading: "Contacto",
     supportBody: [
-      "Escríbenos para preguntas de privacidad, ayuda de accesibilidad, soporte de la beta o solicitudes de eliminación de datos. Incluye el modelo de iPhone, la versión de iOS y lo que esperabas que ocurriera.",
-      "El soporte no puede dar acceso a la beta. El acceso está limitado a probadores invitados.",
+      "Escríbenos para preguntas de privacidad, ayuda de accesibilidad o solicitudes de eliminación de datos. Incluye el modelo de iPhone, la versión de iOS y lo que esperabas que ocurriera.",
       "Nunca envíes contraseñas, contraseñas de aplicación ni el contenido de correos reales. No las pediremos.",
     ],
     supportEmailLabel: "Escribir a OrationMail",
     supportResponse: "Intentamos responder en unos días hábiles.",
-    changesHeading: "Cambios",
-    changesBody:
-      "Actualizaremos esta página cuando cambien nuestras prácticas. La fecha de arriba muestra la última revisión.",
   },
   footer: {
     tagline: "Correo por voz para iPhone.",

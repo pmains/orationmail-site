@@ -18,12 +18,9 @@ const deletionSubject =
 const deletionMailto = `${supportMailto}?subject=${encodeURIComponent(deletionSubject)}`;
 const sections = [
   { id: "sovereign-ai", label: t.privacy.sovereignHeading },
-  { id: "beta", label: t.privacy.betaHeading },
   { id: "forget", label: t.privacy.forgetHeading },
-  { id: "real-mail", label: t.privacy.realMailHeading },
   { id: "what-we-do-not-do", label: t.privacy.dontHeading },
   { id: "support", label: t.privacy.supportHeading },
-  { id: "changes", label: t.privacy.changesHeading },
 ];
 ---
 
@@ -62,11 +59,6 @@ const sections = [
           </div>
         </section>
 
-        <section id="beta" aria-labelledby="beta-title">
-          <h2 id="beta-title">{t.privacy.betaHeading}</h2>
-          {t.privacy.betaBody.map((paragraph) => <p>{paragraph}</p>)}
-        </section>
-
         <section id="forget" aria-labelledby="forget-title">
           <h2 id="forget-title">{t.privacy.forgetHeading}</h2>
           <p>{t.privacy.forgetBody}</p>
@@ -78,11 +70,6 @@ const sections = [
           <p>
             <a href={supportMailto}>{siteConfig.contactEmail}</a>
           </p>
-        </section>
-
-        <section id="real-mail" aria-labelledby="real-mail-title">
-          <h2 id="real-mail-title">{t.privacy.realMailHeading}</h2>
-          {t.privacy.realMailBody.map((paragraph) => <p>{paragraph}</p>)}
         </section>
 
         <section id="what-we-do-not-do" aria-labelledby="dont-title">
@@ -111,10 +98,6 @@ const sections = [
           <p>{t.privacy.supportResponse}</p>
         </section>
 
-        <section id="changes" aria-labelledby="changes-title">
-          <h2 id="changes-title">{t.privacy.changesHeading}</h2>
-          <p>{t.privacy.changesBody}</p>
-        </section>
       </div>
 
       <aside class="content-aside">
