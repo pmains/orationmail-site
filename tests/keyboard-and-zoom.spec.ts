@@ -88,6 +88,29 @@ test("every keyboard stop has a visible focus indicator", async ({ page }) => {
   }
 });
 
+test("language switcher buttons align vertically", async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+
+    for (const path of paths) {
+      await page.goto(path);
+      const tops = await page
+        .locator(
+          '.language-switcher a, .language-switcher [aria-current="true"]',
+        )
+        .evaluateAll((elements) =>
+          elements.map((element) => element.getBoundingClientRect().top),
+        );
+
+      expect(tops.length, `Expected two language controls on ${path}`).toBe(2);
+      expect(
+        Math.abs(tops[0] - tops[1]),
+        `Language controls are misaligned on ${path} at ${width}px`,
+      ).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
 test("header, footer, language, and button targets are at least 44px tall", async ({
   page,
 }) => {
