@@ -121,17 +121,21 @@ Or connect the repository in the Cloudflare dashboard with:
 `public/_headers` supplies a strict Content Security Policy and related headers
 on Cloudflare Pages. GitHub Pages ignores that file.
 
-The apex domain `orationmail.com` currently resolves to a different host and its
-HTTPS endpoint is not serving a valid certificate from this environment. Use the
-Pages hostname until DNS/TLS is deliberately moved.
+The apex domain `orationmail.com` currently resolves to an older Google Cloud
+deployment that no longer completes a TLS handshake. `orationmail.com` mail
+(MX and SPF at Private Email) is live and must be preserved during any DNS move.
 
 ### GitHub Pages (interim static host)
 
 This repository also includes `.github/workflows/deploy.yml`, which builds and
 publishes the site to GitHub Pages on every push to `main`. For a project site,
-the workflow computes `BASE_PATH` from the repository name automatically. The
-workflow sets `SITE_URL` to `https://<owner>.github.io`; update that value when a
-custom domain is ready.
+the workflow computes `BASE_PATH` from the repository name automatically and
+sets `SITE_URL` to `https://<owner>.github.io`.
+
+For the custom domain, set the repository variables `SITE_URL` and `BASE_PATH`
+and add the apex domain in **Settings → Pages**. Exact DNS records, ordering,
+and verification commands are in
+[`docs/custom-domain.md`](docs/custom-domain.md).
 
 Enable **Settings → Pages → Build and deployment → Source: GitHub Actions** once
 for the repository.

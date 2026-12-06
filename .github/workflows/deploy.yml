@@ -36,8 +36,20 @@ jobs:
       - name: Compute base path
         id: base
         shell: bash
+        env:
+          CUSTOM_SITE_URL: ${{ vars.SITE_URL }}
+          CUSTOM_BASE_PATH: ${{ vars.BASE_PATH }}
         run: |
+          # A custom domain serves from the root. Set the repository variables
+          # SITE_URL (for example https://orationmail.com) and BASE_PATH ("/")
+          # once DNS points at GitHub Pages.
+          if [[ -n "$CUSTOM_SITE_URL" ]]; then
+            echo "site_url=$CUSTOM_SITE_URL" >> "$GITHUB_OUTPUT"
+            echo "base_path=$CUSTOM_BASE_PATH" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           repo_name="${GITHUB_REPOSITORY#*/}"
+          echo "site_url=https://${{ github.repository_owner }}.github.io" >> "$GITHUB_OUTPUT"
           if [[ "$repo_name" == *.github.io ]]; then
             echo "base_path=" >> "$GITHUB_OUTPUT"
           else
@@ -46,7 +58,7 @@ jobs:
 
       - name: Build
         env:
-          SITE_URL: https://${{ github.repository_owner }}.github.io
+          SITE_URL: ${{ steps.base.outputs.site_url }}
           BASE_PATH: ${{ steps.base.outputs.base_path }}
         run: npm run build
 
