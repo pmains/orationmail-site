@@ -1,0 +1,208 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../Icon.astro";
+import TestFlightBadge from "../TestFlightBadge.astro";
+import Waveform from "../Waveform.astro";
+import { isTestFlightLive, siteConfig } from "../../config";
+import { copy } from "../../i18n/copy";
+import { href, routes, type Lang } from "../../i18n/routes";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang];
+const trustIcons = ["mic", "lock", "volume"] as const;
+const supportHref = `${href(routes[lang].privacy)}#support`;
+---
+
+<BaseLayout
+  lang={lang}
+  page="home"
+  title={t.home.title}
+  description={t.home.description}
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="shell hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">{t.home.eyebrow}</p>
+        <h1 id="hero-title">{t.home.h1}</h1>
+        <p class="hero__lede">{t.home.lede}</p>
+
+        <div class="hero__actions">
+          <a class="button button--primary" href={href(routes[lang].beta)}>
+            {t.home.primaryCta}
+          </a>
+          <a class="button button--secondary" href="#how-it-works">
+            {t.home.secondaryCta}
+          </a>
+        </div>
+
+        <p class="hero__note">
+          <Icon name="spark" />
+          <span>{t.home.testFlightNote}</span>
+        </p>
+      </div>
+
+      <aside class="chat-card" aria-label={t.home.exampleLabel}>
+        <Waveform class="waveform--hero" bars={14} />
+        <div class="chat-card__top">
+          <span>{t.home.exampleLabel}</span>
+          <span class="chat-card__status">
+            <span class="chat-card__dot" aria-hidden="true"></span>
+            OrationMail
+          </span>
+        </div>
+
+        <div class="chat-card__thread">
+          <p class="bubble bubble--user">
+            <span class="visually-hidden">{t.home.exampleYouLabel} </span>
+            {t.home.exampleUserOne}
+          </p>
+          <p class="bubble bubble--assistant">
+            <span class="visually-hidden">{t.home.exampleAssistantLabel} </span>
+            {t.home.exampleAssistant}
+          </p>
+          <p class="bubble bubble--user bubble--quiet">
+            <span class="visually-hidden">{t.home.exampleYouLabel} </span>
+            {t.home.exampleUserTwo}
+          </p>
+        </div>
+
+        <p class="chat-card__footer">
+          <Icon name="lock" />
+          <span>{t.home.exampleDisclaimer}</span>
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-title">
+    <h2 id="trust-title" class="visually-hidden">{t.home.trustLabel}</h2>
+    <ul class="shell trust__inner">
+      {t.home.trust.map((item, index) => (
+        <li class="trust__item">
+          <span class="trust__icon">
+            <Icon name={trustIcons[index]} />
+          </span>
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="how-it-works" class="section" aria-labelledby="steps-title">
+    <div class="shell">
+      <div class="section__head">
+        <p class="eyebrow">{t.home.stepsEyebrow}</p>
+        <h2 id="steps-title">{t.home.stepsHeading}</h2>
+        <p>{t.home.stepsLede}</p>
+      </div>
+
+      <ol class="steps">
+        {t.home.steps.map((step, index) => (
+          <li class="step">
+            <span class="step__number" aria-hidden="true">0{index + 1}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+            <span class="example">{step.example}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="access-title">
+    <div class="shell">
+      <div class="access-panel">
+        <div class="access-panel__copy">
+          <p class="eyebrow">{t.home.accessEyebrow}</p>
+          <h2 id="access-title">{t.home.accessHeading}</h2>
+          <p>{t.home.accessLede}</p>
+        </div>
+
+        <ul class="access-list">
+          {t.home.accessBullets.map((item) => (
+            <li>
+              <Icon name="check" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <p class="access-note">
+          {t.home.accessNote} <a href={supportHref}>{t.common.emailSupport}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper-deep" aria-labelledby="beta-title">
+    <div class="shell">
+      <div class="section__head">
+        <p class="eyebrow">{t.home.betaEyebrow}</p>
+        <h2 id="beta-title">{t.home.betaHeading}</h2>
+        <p>{t.home.betaLede}</p>
+      </div>
+
+      <div class="beta-grid">
+        <article class="beta-card beta-card--dark">
+          <div class="beta-card__top">
+            <h3>{t.home.testFlightTitle}</h3>
+            <TestFlightBadge lang={lang} />
+          </div>
+          <p>{isTestFlightLive ? t.beta.statusLiveBody : t.home.testFlightBody}</p>
+        </article>
+
+        <article class="beta-card">
+          <div class="beta-card__top">
+            <h3>{t.home.syntheticTitle}</h3>
+            <span class="pill pill--outline">{t.nav.beta}</span>
+          </div>
+          <p>{t.home.syntheticBody}</p>
+        </article>
+
+        <article class="beta-card">
+          <div class="beta-card__top">
+            <h3>{t.home.providerTitle}</h3>
+            <span class="pill pill--outline">{t.home.providerLabel}</span>
+          </div>
+          <p>{t.home.providerBody}</p>
+          <ul class="provider-list">
+            {siteConfig.supportedProviders.map((provider) => (
+              <li>{provider}</li>
+            ))}
+          </ul>
+        </article>
+      </div>
+
+      <p class="section__cta">
+        <a class="button button--primary" href={href(routes[lang].beta)}>
+          {t.home.betaCta}
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="final-title">
+    <div class="shell">
+      <div class="cta-panel">
+        <div>
+          <h2 id="final-title">{t.home.finalHeading}</h2>
+          <p>{t.home.finalBody}</p>
+        </div>
+        <div class="cta-panel__actions">
+          <a class="button button--primary" href={href(routes[lang].beta)}>
+            {t.home.finalPrimary}
+          </a>
+          <a class="button button--secondary" href={href(routes[lang].privacy)}>
+            {t.home.finalSecondary}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

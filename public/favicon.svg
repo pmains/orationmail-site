@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="OrationMail">
+  <rect width="64" height="64" rx="14" fill="#0b3f37"/>
+  <rect x="9" y="16" width="46" height="33" rx="8" fill="#f5c35b"/>
+  <path d="M15 23.5 32 36l17-12.5" fill="none" stroke="#0b3f37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 43.5v-6M27.3 45v-10M32.6 43.5v-8M38 45v-6M43.2 43.5v-3.5" fill="none" stroke="#0b3f37" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,48 @@
+---
+import { siteConfig } from "../config";
+import { copy } from "../i18n/copy";
+import { href, routes, type Lang } from "../i18n/routes";
+import BrandMark from "./BrandMark.astro";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+
+interface Props {
+  lang: Lang;
+  page: keyof typeof routes.en;
+}
+
+const { lang, page } = Astro.props;
+const t = copy[lang];
+const navItems = [
+  { key: "home" as const, label: t.nav.home },
+  { key: "beta" as const, label: t.nav.beta },
+  { key: "privacy" as const, label: t.nav.privacy },
+];
+---
+
+<header class="site-header">
+  <div class="shell header__inner">
+    <a class="brand" href={href(routes[lang].home)} aria-label={`${siteConfig.name} — ${t.nav.home}`}>
+      <BrandMark />
+      <span>{siteConfig.name}</span>
+    </a>
+
+    <div class="header__tools">
+      <nav class="primary-nav" aria-label={t.nav.primaryLabel}>
+        <ul>
+          {navItems.map((item) => (
+            <li>
+              <a
+                href={href(routes[lang][item.key])}
+                aria-current={page === item.key ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <LanguageSwitcher lang={lang} page={page} />
+    </div>
+  </div>
+</header>

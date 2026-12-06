@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { copy } from "../i18n/copy";
+import { href, routes } from "../i18n/routes";
+
+const en = copy.en.notFound;
+const es = copy.es.notFound;
+---
+
+<BaseLayout
+  lang="en"
+  page="home"
+  title={en.title}
+  description={en.body}
+  noindex
+>
+  <section class="not-found" aria-labelledby="not-found-title">
+    <div class="shell not-found__inner">
+      <p class="eyebrow">404</p>
+      <h1 id="not-found-title">{en.heading}</h1>
+      <p>{en.body}</p>
+      <div class="not-found__actions">
+        <a class="button button--primary" href={href(routes.en.home)}>{en.home}</a>
+        <a class="button button--secondary" href={href(routes.en.beta)}>{en.beta}</a>
+      </div>
+
+      <div class="not-found__es" lang="es">
+        <p><strong>{es.heading}</strong> {es.body}</p>
+        <p><a href={href(routes.es.home)}>{es.home}</a></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

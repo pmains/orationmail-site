@@ -1,0 +1,28 @@
+{
+  "name": "orationmail-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test:a11y": "playwright test",
+    "test": "npm run build && playwright test",
+    "validate:html": "html-validate \"dist/**/*.html\"",
+    "deploy:cloudflare": "wrangler pages deploy dist --project-name orationmail"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "html-validate": "^11.25.0",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.171.0"
+  }
+}

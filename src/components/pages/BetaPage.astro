@@ -1,0 +1,181 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../Icon.astro";
+import TestFlightBadge from "../TestFlightBadge.astro";
+import { isTestFlightLive, siteConfig } from "../../config";
+import { copy } from "../../i18n/copy";
+import { href, routes, type Lang } from "../../i18n/routes";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang];
+const supportMailto = `mailto:${siteConfig.supportEmail}`;
+const sections = [
+  { id: "what-testers-get", label: t.beta.whatHeading },
+  { id: "when-testflight-opens", label: t.beta.installHeading },
+  { id: "practice", label: t.beta.testHeading },
+  { id: "accessibility", label: t.beta.accessHeading },
+  { id: "limits", label: t.beta.limitsHeading },
+  { id: "feedback", label: t.beta.feedbackHeading },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  page="beta"
+  title={t.beta.title}
+  description={t.beta.description}
+>
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="shell page-hero__inner">
+      <div>
+        <p class="eyebrow">{t.beta.eyebrow}</p>
+        <h1 id="page-title">{t.beta.h1}</h1>
+        <p class="page-hero__lede">{t.beta.lede}</p>
+      </div>
+
+      <div class="page-hero__aside">
+        <div class="status">
+          <span class="status__label">{t.beta.statusLabel}</span>
+          <TestFlightBadge lang={lang} />
+        </div>
+        <p class="status__body">
+          {isTestFlightLive ? t.beta.statusLiveBody : t.beta.statusBody}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="shell page-body">
+    <div class="content-grid">
+      <div class="content-main prose">
+        <section id="what-testers-get" aria-labelledby="what-title">
+          <h2 id="what-title">{t.beta.whatHeading}</h2>
+          <ul class="check-list">
+            {t.beta.whatItems.map((item) => (
+              <li>
+                <Icon name="check" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="when-testflight-opens" aria-labelledby="install-title">
+          <h2 id="install-title">{t.beta.installHeading}</h2>
+          <p>{t.beta.installLede}</p>
+
+          <div class="callout">
+            <p>
+              <strong>{t.beta.statusLabel}:</strong>{" "}
+              {isTestFlightLive ? t.beta.statusLiveBody : t.beta.statusBody}
+            </p>
+          </div>
+
+          <ol class="step-list">
+            {t.beta.installSteps.map((step) => (
+              <li>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="practice" aria-labelledby="test-title">
+          <h2 id="test-title">{t.beta.testHeading}</h2>
+          <p>{t.beta.testLede}</p>
+
+          <ol class="step-list">
+            {t.beta.testSteps.map((step) => (
+              <li>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="accessibility" aria-labelledby="access-title">
+          <h2 id="access-title">{t.beta.accessHeading}</h2>
+          <p>{t.beta.accessLede}</p>
+
+          <div class="beta-grid">
+            {t.beta.accessSteps.map((step) => (
+              <article class="beta-card">
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="limits" aria-labelledby="limits-title">
+          <h2 id="limits-title">{t.beta.limitsHeading}</h2>
+          <ul class="check-list">
+            {t.beta.limitsItems.map((item) => (
+              <li>
+                <Icon name="lock" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="feedback" aria-labelledby="feedback-title">
+          <h2 id="feedback-title">{t.beta.feedbackHeading}</h2>
+          <div class="callout">
+            <p>{t.beta.feedbackBody}</p>
+            <p>
+              <a class="button button--primary" href={supportMailto}>
+                {t.beta.feedbackCta}
+              </a>
+            </p>
+          </div>
+          <p>
+            <a href={href(routes[lang].home)}>{t.beta.back}</a>
+          </p>
+        </section>
+      </div>
+
+      <aside class="content-aside">
+        <div class="side-card">
+          <h2>{t.beta.statusLabel}</h2>
+          <TestFlightBadge lang={lang} />
+          <p>
+            {isTestFlightLive ? t.beta.statusLiveBody : t.beta.statusBody}
+          </p>
+        </div>
+
+        <div class="side-card">
+          <h2>{t.home.providerLabel}</h2>
+          <ul class="provider-list">
+            {siteConfig.supportedProviders.map((provider) => (
+              <li>{provider}</li>
+            ))}
+          </ul>
+          <p>{t.home.providerBody}</p>
+        </div>
+
+        <nav class="side-card local-nav" aria-label={t.common.onThisPage}>
+          <h2>{t.common.onThisPage}</h2>
+          <ul>
+            {sections.map((section) => (
+              <li><a href={`#${section.id}`}>{section.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+
+        <div class="side-card">
+          <h2>{t.privacy.supportHeading}</h2>
+          <p>{t.beta.feedbackBody}</p>
+          <a class="button button--secondary" href={supportMailto}>
+            {t.common.emailSupport}
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

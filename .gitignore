@@ -1,0 +1,20 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# test output
+test-results/
+playwright-report/
+blob-report/
+
+# local environment and deployment credentials
+.env
+.env.*
+.dev.vars
+.wrangler/
+
+# macOS
+.DS_Store

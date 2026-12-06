@@ -1,0 +1,36 @@
+---
+import { copy } from "../i18n/copy";
+import { href, routes, type Lang } from "../i18n/routes";
+
+interface Props {
+  lang: Lang;
+  page: keyof typeof routes.en;
+}
+
+const { lang, page } = Astro.props;
+const t = copy[lang];
+---
+
+<nav class="language-switcher" aria-label={t.nav.languageLabel}>
+  <span class="language-switcher__label">{t.meta.switchLabel}</span>
+  <ul>
+    <li>
+      {lang === "en" ? (
+        <span lang="en" aria-current="true">{copy.en.meta.languageName}</span>
+      ) : (
+        <a href={href(routes.en[page])} lang="en" hreflang="en">
+          {copy.en.meta.languageName}
+        </a>
+      )}
+    </li>
+    <li>
+      {lang === "es" ? (
+        <span lang="es" aria-current="true">{copy.es.meta.languageName}</span>
+      ) : (
+        <a href={href(routes.es[page])} lang="es" hreflang="es">
+          {copy.es.meta.languageName}
+        </a>
+      )}
+    </li>
+  </ul>
+</nav>
