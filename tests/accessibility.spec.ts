@@ -26,7 +26,7 @@ const pageCases: PageCase[] = [
   {
     path: "/beta/",
     lang: "en",
-    h1: "Test OrationMail without risking real mail.",
+    h1: "Talk to your email.",
     status: testFlightStatus.en,
     name: "English beta",
   },
@@ -47,7 +47,7 @@ const pageCases: PageCase[] = [
   {
     path: "/es/beta/",
     lang: "es",
-    h1: "Prueba OrationMail sin arriesgar tu correo real.",
+    h1: "Habla con tu correo.",
     status: testFlightStatus.es,
     name: "Spanish beta",
   },
@@ -102,6 +102,7 @@ for (const pageCase of pageCases) {
     const bodyText = await page.locator("body").innerText();
     expect(bodyText.toLowerCase()).toContain(pageCase.status.toLowerCase());
     expect(bodyText).not.toMatch(/\b(Gmail|Hotmail|AOL)\b/i);
+    expect(bodyText).not.toMatch(/synthetic|sintético|dummy/i);
     expect(bodyText).not.toMatch(/@example\.(com|org|net)/i);
     expect(bodyText).not.toMatch(/BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY/);
 
@@ -111,6 +112,27 @@ for (const pageCase of pageCases) {
     expect(viewport).toContain("width=device-width");
   });
 }
+
+test("beta pages lead with product and an invite-only boundary", async ({
+  page,
+}) => {
+  const cases = [
+    { path: "/beta/", h1: "talk to your email", invite: /invitation-only/ },
+    {
+      path: "/es/beta/",
+      h1: "habla con tu correo",
+      invite: /solo por invitación/,
+    },
+  ];
+
+  for (const item of cases) {
+    await page.goto(item.path);
+    const body = (await page.locator("body").innerText()).toLowerCase();
+    expect(body).toContain(item.h1);
+    expect(body).toMatch(item.invite);
+    expect(body).not.toMatch(/synthetic|sintético|dummy/);
+  }
+});
 
 test("homepage uses the required examples and three steps", async ({ page }) => {
   await page.goto("/");

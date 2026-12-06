@@ -52,7 +52,7 @@ physical iPhone before the beta is described as VoiceOver-verified.
 
 1. Install the current TestFlight build on a physical iPhone.
 2. Turn on VoiceOver: **Settings → Accessibility → VoiceOver**.
-3. Use the synthetic mailbox only. Do not connect a real mailbox for this pass.
+3. Use the private test setup only. Do not connect a real mailbox for this pass.
 4. Keep a second person available to record results, but do not prompt the
    tester during the tasks.
 
@@ -67,8 +67,8 @@ physical iPhone before the beta is described as VoiceOver-verified.
    order, and no skipped levels that make the page hard to scan.
 4. Use the rotor to navigate by links. Confirm link names are descriptive out of
    context ("Read the beta guide", not "Read more").
-5. Open the beta page. Confirm **Coming soon** is announced and is not presented
-   as an available TestFlight link.
+5. Open the beta page. Confirm **Coming soon** and **Invite-only** are announced,
+   and that the page does not present a public sign-up or access-request path.
 6. Open the privacy page. Confirm the support email link is announced and opens
    a compose window.
 
@@ -78,7 +78,7 @@ physical iPhone before the beta is described as VoiceOver-verified.
 2. Say “Read the Pilot notes email.” Interrupt the reading with the microphone.
 3. Dictate a reply, listen to the full read-back, say “No,” and confirm nothing
    was sent.
-4. Repeat and say “Yes.” Confirm one reply appears in the synthetic mailbox.
+4. Repeat and say “Yes.” Confirm one reply appears in the test inbox.
 5. Repeat at a large Dynamic Type setting. Confirm the microphone, text field,
    settings, and sign-in/recovery controls remain reachable.
 6. Record any wrong recipient, unconfirmed send, duplicate send, inaccessible

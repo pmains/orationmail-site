@@ -48,8 +48,9 @@ Most public copy lives in one place:
 - `src/styles/global.css` — layout, color, focus, spacing, and responsive
   behavior.
 
-Do not put test mailbox addresses, app passwords, API keys, or other credentials
-in this repository. The site is public and static.
+Do not put beta test addresses, app passwords, API keys, or other credentials in
+this repository. The site is public and static. The beta is deliberately
+invitation-only; do not add a public sign-up or access-request form.
 
 ## The TestFlight link is updated in one place
 
@@ -61,9 +62,9 @@ testFlightInviteUrl: "",
 
 Leave it empty while TestFlight is unapproved. Every TestFlight call-to-action
 then renders **Coming soon** (or **Próximamente**) and no external link is
-created. After Apple approves the public invite link, paste the exact `https://`
-URL here. The homepage badge, beta hero status, and beta sidebar all update from
-that one value. A non-HTTPS value fails the build.
+created. After Apple approves the invite link, paste the exact `https://` URL
+here. The homepage badge, beta hero status, and beta sidebar all update from that
+one value. A non-HTTPS value fails the build.
 
 ## Logo and brand assets
 
@@ -85,7 +86,7 @@ changes, replace `src/components/BrandMark.astro` and the files in
 
 The configured real-mail pilot supports **Private Email** only. Gmail, Hotmail,
 and AOL are deliberately omitted while they remain in pilot development. The
-synthetic beta mailbox does not require a provider account.
+private beta uses a test setup and does not require a provider account.
 
 ## Accessibility
 

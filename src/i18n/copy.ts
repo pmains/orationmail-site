@@ -58,8 +58,8 @@ export type Copy = {
     providerTitle: string;
     providerBody: string;
     providerLabel: string;
-    syntheticTitle: string;
-    syntheticBody: string;
+    privateBetaTitle: string;
+    privateBetaBody: string;
     betaCta: string;
     finalHeading: string;
     finalBody: string;
@@ -76,6 +76,8 @@ export type Copy = {
     statusValue: string;
     statusBody: string;
     statusLiveBody: string;
+    inviteOnly: string;
+    inviteNote: string;
     whatHeading: string;
     whatItems: string[];
     installHeading: string;
@@ -162,8 +164,10 @@ const en: Copy = {
     lede: "OrationMail turns your inbox into a conversation. Ask a question, listen to a short answer, then dictate a reply and confirm it out loud.",
     primaryCta: "Explore the beta",
     secondaryCta: "See how it works",
-    testFlightNote: "TestFlight is coming soon. No invite link is public yet.",
-    testFlightLiveNote: "The TestFlight beta is open. Join from the beta guide.",
+    testFlightNote:
+      "TestFlight is coming soon. The beta is invitation-only.",
+    testFlightLiveNote:
+      "The TestFlight beta is open. Access is limited to invited testers.",
     exampleLabel: "Example conversation",
     exampleYouLabel: "You:",
     exampleAssistantLabel: "OrationMail:",
@@ -221,21 +225,21 @@ const en: Copy = {
     ],
     accessNote:
       "This website also works with a keyboard, screen readers, and text enlarged to 200%. Found a barrier? Tell us—accessibility feedback is a release blocker.",
-    betaEyebrow: "Beta status",
-    betaHeading: "Try the voice workflow with a synthetic mailbox.",
+    betaEyebrow: "Private beta",
+    betaHeading: "Talk to your inbox. The beta is invite-only.",
     betaLede:
-      "Beta testers get a practice inbox. You can ask questions, listen to messages, and rehearse replies without connecting a real account or delivering mail to anyone.",
+      "OrationMail is in a private beta with a small group of testers. The product lets you ask about your email, hear the answer, and dictate a reply—then confirm it out loud.",
     testFlightTitle: "TestFlight",
     testFlightBody:
-      "The approved invite link is not available yet. When it is, this page will be the single place to join.",
+      "The approved invite link is not available yet. It will be shared with invited testers when TestFlight opens.",
     providerTitle: "Real-mail pilot",
     providerBody:
-      "The current real-mail pilot supports Private Email only. Other providers are still in development.",
+      "The real-mail pilot supports Private Email only. Other providers are still in development.",
     providerLabel: "Supported provider",
-    syntheticTitle: "Synthetic mailbox",
-    syntheticBody:
-      "Replies in the beta stay inside the test environment. Nothing is delivered to a real person.",
-    betaCta: "Read the beta guide",
+    privateBetaTitle: "Private beta",
+    privateBetaBody:
+      "Invitation-only while we test the voice workflow. There is no public sign-up, and we are not accepting access requests.",
+    betaCta: "See the beta details",
     finalHeading: "Ready to hear your inbox?",
     finalBody:
       "Start with the beta guide, or read how OrationMail handles privacy and support.",
@@ -243,28 +247,31 @@ const en: Copy = {
     finalSecondary: "Privacy and support",
   },
   beta: {
-    title: "OrationMail beta — TestFlight coming soon",
+    title: "OrationMail beta — Invite-only, TestFlight coming soon",
     description:
-      "How to join the OrationMail beta, install it with TestFlight, and test the voice workflow with a synthetic mailbox.",
-    eyebrow: "Beta guide",
-    h1: "Test OrationMail without risking real mail.",
-    lede: "The beta uses a synthetic mailbox, so you can practice finding, hearing, and replying to email without connecting an account or sending anything to a real person.",
+      "OrationMail is a voice-first email assistant for iPhone. The private beta is invitation-only; TestFlight is coming soon.",
+    eyebrow: "Private beta",
+    h1: "Talk to your email.",
+    lede: "OrationMail lets you ask about your inbox, hear the answer, and dictate a reply—then confirm it out loud. The beta is private and invitation-only.",
     statusLabel: "TestFlight",
     statusValue: "Coming soon",
     statusBody:
-      "No approved invite link is public yet. Check this page for the link when the beta opens.",
+      "The approved invite link is not available yet. Beta access is limited to invited testers.",
     statusLiveBody:
-      "The approved invite link is available. Open it on your iPhone to install through TestFlight.",
-    whatHeading: "What testers get",
+      "The approved invite link is available. Access is limited to invited testers.",
+    inviteOnly: "Invite-only",
+    inviteNote:
+      "Invitation-only. There is no public sign-up, and we are not accepting access requests.",
+    whatHeading: "What you can do",
     whatItems: [
-      "A synthetic mailbox built for practice.",
-      "Reply rehearsal that never delivers real mail.",
-      "The same voice-first workflow planned for the app.",
-      "No real email credentials required.",
+      "Ask about your inbox in plain language.",
+      "Hear a short answer, then the full message.",
+      "Dictate replies and confirm before anything sends.",
+      "Use the workflow with VoiceOver and larger text.",
     ],
-    installHeading: "When TestFlight opens",
+    installHeading: "For invited testers",
     installLede:
-      "Installation will take four steps. There is nothing to install from this page yet.",
+      "If you already have an invitation, installation takes four steps. There is no public sign-up, and this page is not an access request form.",
     installSteps: [
       {
         title: "Install TestFlight",
@@ -272,20 +279,20 @@ const en: Copy = {
       },
       {
         title: "Open the invite",
-        body: "Tap the approved OrationMail invite link on the same iPhone. It will appear on this page when available.",
+        body: "Open the OrationMail invitation you received and tap its TestFlight link on the same iPhone.",
       },
       {
         title: "Accept and install",
         body: "In TestFlight, accept the invite, then tap Install next to OrationMail.",
       },
       {
-        title: "Choose the synthetic mailbox",
-        body: "Open OrationMail and select the practice mailbox. Do not connect a real account for beta testing.",
+        title: "Start in the test setup",
+        body: "Open OrationMail and use the test setup included with your invitation. Do not connect a real account for beta testing.",
       },
     ],
-    testHeading: "Practice these tasks",
+    testHeading: "Try these tasks",
     testLede:
-      "Use voice first. Then repeat with text input to separate microphone problems from app problems.",
+      "For invited testers. Use voice first, then repeat with text input to separate microphone problems from app problems.",
     testSteps: [
       {
         title: "Ask a question",
@@ -301,7 +308,7 @@ const en: Copy = {
       },
       {
         title: "Confirm once",
-        body: "Repeat the reply and say “Yes.” Confirm that exactly one reply appears in the synthetic mailbox.",
+        body: "Repeat the reply and say “Yes.” Confirm that exactly one reply appears in the test inbox.",
       },
       {
         title: "Try a follow-up",
@@ -310,7 +317,7 @@ const en: Copy = {
     ],
     accessHeading: "Accessibility checks",
     accessLede:
-      "Please test with the tools you use every day. Report anything that slows you down, even if you find a workaround.",
+      "If you are an invited tester, please test with the tools you use every day. Report anything that slows you down, even if you find a workaround.",
     accessSteps: [
       {
         title: "VoiceOver",
@@ -325,16 +332,16 @@ const en: Copy = {
         body: "On this website, use Tab and Shift+Tab to reach every link and control. The focus ring should always be visible.",
       },
     ],
-    limitsHeading: "Beta limits",
+    limitsHeading: "Good to know",
     limitsItems: [
+      "The beta is invitation-only; there is no public sign-up.",
       "TestFlight invites are not open yet.",
-      "The beta mailbox is synthetic; replies are not delivered.",
       "Features and wording may change during the beta.",
       "The separate real-mail pilot is read-only and supports Private Email only.",
     ],
-    feedbackHeading: "Send feedback",
+    feedbackHeading: "Tester support",
     feedbackBody:
-      "Tell us what worked, what got in the way, and whether you needed sighted help. Include your iPhone model and iOS version. Never send passwords, app passwords, or real email contents.",
+      "If you are an invited tester, tell us what worked, what got in the way, and whether you needed sighted help. Include your iPhone model and iOS version. We are not accepting beta access requests. Never send passwords, app passwords, or real email contents.",
     feedbackCta: "Email support",
     back: "Back to the homepage",
   },
@@ -344,7 +351,7 @@ const en: Copy = {
       "How the OrationMail website and beta handle privacy, plus how to get support.",
     eyebrow: "Privacy and support",
     h1: "Plain-language privacy and support.",
-    lede: "This page covers the OrationMail demo website and the synthetic-mailbox beta. It does not describe a future public mail service.",
+    lede: "This page covers the OrationMail demo website and the private beta. It does not describe a future public mail service.",
     updated: "Last updated: December 5, 2026",
     websiteHeading: "This website",
     websiteBody: [
@@ -352,15 +359,16 @@ const en: Copy = {
       "It does not collect form submissions or email addresses. The hosting provider may process standard technical request logs under its own privacy policy.",
       "The site uses system fonts and does not load third-party scripts, fonts, or trackers.",
     ],
-    betaHeading: "The beta app",
+    betaHeading: "The private beta",
     betaBody: [
-      "Beta testers use a synthetic mailbox. The practice messages are test data, and replies are not delivered to real people.",
-      "You do not need to connect a real email account to test the voice workflow.",
+      "The beta is invitation-only. There is no public sign-up, and we are not accepting access requests.",
+      "Invited testers use a separate test setup provided with their invitation. It is not a public mailbox service, and practice replies are not delivered to real people.",
+      "You do not need to connect a real email account for the beta.",
       "TestFlight invites and app distribution are handled by Apple. Apple’s privacy policy applies to TestFlight.",
     ],
     realMailHeading: "The real-mail pilot",
     realMailBody: [
-      "The separate real-mail pilot is read-only and supports Private Email only. It is not the synthetic beta described on this site.",
+      "The separate real-mail pilot is read-only and supports Private Email only. It is not the private beta described on this site.",
       "Do not connect a mailbox until the app identifies that provider as supported.",
     ],
     dontHeading: "What we do not do",
@@ -373,6 +381,7 @@ const en: Copy = {
     supportHeading: "Support",
     supportBody: [
       "Email support for help with the beta, accessibility barriers, or privacy questions. Include your iPhone model, iOS version, and what you expected to happen.",
+      "Support cannot provide beta access. The beta is limited to invited testers.",
       "Never send passwords, app passwords, or real email contents. We will not ask for them.",
     ],
     supportEmailLabel: "Email OrationMail support",
@@ -428,8 +437,9 @@ const es: Copy = {
     primaryCta: "Conoce la beta",
     secondaryCta: "Cómo funciona",
     testFlightNote:
-      "TestFlight estará disponible próximamente. Aún no hay un enlace de invitación público.",
-    testFlightLiveNote: "La beta de TestFlight está abierta. Únete desde la guía de la beta.",
+      "TestFlight estará disponible próximamente. La beta es solo por invitación.",
+    testFlightLiveNote:
+      "La beta de TestFlight está abierta. El acceso está limitado a probadores invitados.",
     exampleLabel: "Conversación de ejemplo",
     exampleYouLabel: "Tú:",
     exampleAssistantLabel: "OrationMail:",
@@ -487,21 +497,21 @@ const es: Copy = {
     ],
     accessNote:
       "Este sitio también funciona con teclado, lectores de pantalla y texto ampliado al 200 %. ¿Encuentras una barrera? Cuéntanoslo: los comentarios de accesibilidad bloquean la publicación.",
-    betaEyebrow: "Estado de la beta",
-    betaHeading: "Prueba el flujo de voz con un buzón sintético.",
+    betaEyebrow: "Beta privada",
+    betaHeading: "Habla con tu bandeja. La beta es solo por invitación.",
     betaLede:
-      "Los probadores de la beta reciben una bandeja de práctica. Puedes hacer preguntas, escuchar mensajes y ensayar respuestas sin conectar una cuenta real ni enviar correo a nadie.",
+      "OrationMail está en una beta privada con un grupo pequeño de probadores. El producto te permite preguntar por tu correo, escuchar la respuesta y dictar una respuesta para confirmarla en voz alta.",
     testFlightTitle: "TestFlight",
     testFlightBody:
-      "El enlace de invitación aprobado aún no está disponible. Cuando lo esté, esta página será el único lugar para unirte.",
+      "El enlace de invitación aprobado aún no está disponible. Se compartirá con los probadores invitados cuando abra TestFlight.",
     providerTitle: "Piloto con correo real",
     providerBody:
-      "El piloto actual con correo real solo admite Private Email. Otros proveedores siguen en desarrollo.",
+      "El piloto con correo real solo admite Private Email. Otros proveedores siguen en desarrollo.",
     providerLabel: "Proveedor compatible",
-    syntheticTitle: "Buzón sintético",
-    syntheticBody:
-      "Las respuestas de la beta se quedan en el entorno de prueba. No se entregan a ninguna persona real.",
-    betaCta: "Leer la guía de la beta",
+    privateBetaTitle: "Beta privada",
+    privateBetaBody:
+      "Solo por invitación mientras probamos el flujo de voz. No hay registro público y no aceptamos solicitudes de acceso.",
+    betaCta: "Ver los detalles de la beta",
     finalHeading: "¿Listo para escuchar tu bandeja?",
     finalBody:
       "Empieza por la guía de la beta o lee cómo OrationMail trata la privacidad y el soporte.",
@@ -509,28 +519,31 @@ const es: Copy = {
     finalSecondary: "Privacidad y soporte",
   },
   beta: {
-    title: "Beta de OrationMail — TestFlight próximamente",
+    title: "Beta de OrationMail — Solo por invitación, TestFlight próximamente",
     description:
-      "Cómo unirte a la beta de OrationMail, instalarla con TestFlight y probar el flujo de voz con un buzón sintético.",
-    eyebrow: "Guía de la beta",
-    h1: "Prueba OrationMail sin arriesgar tu correo real.",
-    lede: "La beta usa un buzón sintético, así que puedes practicar cómo encontrar, escuchar y responder correos sin conectar una cuenta ni enviar nada a una persona real.",
+      "OrationMail es un asistente de correo por voz para iPhone. La beta privada es solo por invitación; TestFlight estará disponible próximamente.",
+    eyebrow: "Beta privada",
+    h1: "Habla con tu correo.",
+    lede: "OrationMail te permite preguntar por tu bandeja, escuchar la respuesta y dictar una respuesta para confirmarla en voz alta. La beta es privada y solo por invitación.",
     statusLabel: "TestFlight",
     statusValue: "Próximamente",
     statusBody:
-      "Aún no hay un enlace de invitación aprobado y público. Vuelve a esta página cuando abra la beta.",
+      "El enlace de invitación aprobado aún no está disponible. El acceso a la beta está limitado a probadores invitados.",
     statusLiveBody:
-      "El enlace de invitación aprobado está disponible. Ábrelo en tu iPhone para instalar la app con TestFlight.",
-    whatHeading: "Qué reciben los probadores",
+      "El enlace de invitación aprobado está disponible. El acceso está limitado a probadores invitados.",
+    inviteOnly: "Solo por invitación",
+    inviteNote:
+      "Solo por invitación. No hay registro público y no aceptamos solicitudes de acceso.",
+    whatHeading: "Qué puedes hacer",
     whatItems: [
-      "Un buzón sintético creado para practicar.",
-      "Ensayos de respuesta que nunca entregan correo real.",
-      "El mismo flujo por voz previsto para la app.",
-      "No hacen falta credenciales de correo real.",
+      "Preguntar por tu bandeja en lenguaje natural.",
+      "Escuchar una respuesta breve y luego el mensaje completo.",
+      "Dictar respuestas y confirmar antes de que se envíe nada.",
+      "Usar el flujo con VoiceOver y texto más grande.",
     ],
-    installHeading: "Cuando abra TestFlight",
+    installHeading: "Para probadores invitados",
     installLede:
-      "La instalación tendrá cuatro pasos. Todavía no hay nada que instalar desde esta página.",
+      "Si ya tienes una invitación, la instalación tiene cuatro pasos. No hay registro público y esta página no es un formulario para solicitar acceso.",
     installSteps: [
       {
         title: "Instala TestFlight",
@@ -538,20 +551,20 @@ const es: Copy = {
       },
       {
         title: "Abre la invitación",
-        body: "Toca el enlace de invitación aprobado de OrationMail en el mismo iPhone. Aparecerá en esta página cuando esté disponible.",
+        body: "Abre la invitación de OrationMail que recibiste y toca su enlace de TestFlight en el mismo iPhone.",
       },
       {
         title: "Acepta e instala",
         body: "En TestFlight, acepta la invitación y toca Instalar junto a OrationMail.",
       },
       {
-        title: "Elige el buzón sintético",
-        body: "Abre OrationMail y selecciona el buzón de práctica. No conectes una cuenta real para probar la beta.",
+        title: "Empieza en el entorno de prueba",
+        body: "Abre OrationMail y usa el entorno de prueba incluido con tu invitación. No conectes una cuenta real para probar la beta.",
       },
     ],
-    testHeading: "Practica estas tareas",
+    testHeading: "Prueba estas tareas",
     testLede:
-      "Usa primero la voz. Luego repite con entrada de texto para separar los problemas del micrófono de los de la app.",
+      "Para probadores invitados. Usa primero la voz; luego repite con entrada de texto para separar los problemas del micrófono de los de la app.",
     testSteps: [
       {
         title: "Haz una pregunta",
@@ -567,7 +580,7 @@ const es: Copy = {
       },
       {
         title: "Confirma una vez",
-        body: "Repite la respuesta y di «Sí». Confirma que aparece exactamente una respuesta en el buzón sintético.",
+        body: "Repite la respuesta y di «Sí». Confirma que aparece exactamente una respuesta en la bandeja de prueba.",
       },
       {
         title: "Prueba una pregunta de seguimiento",
@@ -576,7 +589,7 @@ const es: Copy = {
     ],
     accessHeading: "Comprobaciones de accesibilidad",
     accessLede:
-      "Prueba con las herramientas que usas a diario. Cuéntanos cualquier cosa que te frene, aunque encuentres una forma de evitarla.",
+      "Si eres probador invitado, prueba con las herramientas que usas a diario. Cuéntanos cualquier cosa que te frene, aunque encuentres una forma de evitarla.",
     accessSteps: [
       {
         title: "VoiceOver",
@@ -591,16 +604,16 @@ const es: Copy = {
         body: "En este sitio, usa Tab y Mayús+Tab para llegar a cada enlace y control. El indicador de foco siempre debe verse.",
       },
     ],
-    limitsHeading: "Límites de la beta",
+    limitsHeading: "Bueno saber",
     limitsItems: [
+      "La beta es solo por invitación; no hay registro público.",
       "Las invitaciones de TestFlight aún no están abiertas.",
-      "El buzón de la beta es sintético; las respuestas no se entregan.",
       "Las funciones y el texto pueden cambiar durante la beta.",
       "El piloto separado con correo real es de solo lectura y solo admite Private Email.",
     ],
-    feedbackHeading: "Enviar comentarios",
+    feedbackHeading: "Soporte para probadores",
     feedbackBody:
-      "Cuéntanos qué funcionó, qué te estorbó y si necesitaste ayuda de una persona vidente. Incluye el modelo de iPhone y la versión de iOS. Nunca envíes contraseñas, contraseñas de aplicación ni el contenido de correos reales.",
+      "Si eres probador invitado, cuéntanos qué funcionó, qué te estorbó y si necesitaste ayuda de una persona vidente. Incluye el modelo de iPhone y la versión de iOS. No aceptamos solicitudes de acceso a la beta. Nunca envíes contraseñas, contraseñas de aplicación ni el contenido de correos reales.",
     feedbackCta: "Escribir al soporte",
     back: "Volver al inicio",
   },
@@ -610,7 +623,7 @@ const es: Copy = {
       "Cómo tratan la privacidad el sitio y la beta de OrationMail, y cómo obtener soporte.",
     eyebrow: "Privacidad y soporte",
     h1: "Privacidad y soporte en lenguaje claro.",
-    lede: "Esta página cubre el sitio de demostración de OrationMail y la beta con buzón sintético. No describe un futuro servicio público de correo.",
+    lede: "Esta página cubre el sitio de demostración de OrationMail y la beta privada. No describe un futuro servicio público de correo.",
     updated: "Última actualización: 5 de diciembre de 2026",
     websiteHeading: "Este sitio web",
     websiteBody: [
@@ -618,15 +631,16 @@ const es: Copy = {
       "No recopila formularios ni direcciones de correo. El proveedor de alojamiento puede procesar registros técnicos estándar de solicitudes según su propia política de privacidad.",
       "El sitio usa fuentes del sistema y no carga scripts, fuentes ni rastreadores de terceros.",
     ],
-    betaHeading: "La app beta",
+    betaHeading: "La beta privada",
     betaBody: [
-      "Los probadores de la beta usan un buzón sintético. Los mensajes de práctica son datos de prueba y las respuestas no se entregan a personas reales.",
-      "No necesitas conectar una cuenta de correo real para probar el flujo de voz.",
+      "La beta es solo por invitación. No hay registro público y no aceptamos solicitudes de acceso.",
+      "Los probadores invitados usan un entorno de prueba separado que se proporciona con la invitación. No es un servicio público de correo y las respuestas de práctica no se entregan a personas reales.",
+      "No necesitas conectar una cuenta de correo real para la beta.",
       "Las invitaciones y la distribución por TestFlight las gestiona Apple. Se aplica la política de privacidad de Apple.",
     ],
     realMailHeading: "El piloto con correo real",
     realMailBody: [
-      "El piloto separado con correo real es de solo lectura y solo admite Private Email. No es la beta sintética que se describe en este sitio.",
+      "El piloto separado con correo real es de solo lectura y solo admite Private Email. No es la beta privada que se describe en este sitio.",
       "No conectes un buzón hasta que la app indique que ese proveedor es compatible.",
     ],
     dontHeading: "Lo que no hacemos",
@@ -639,6 +653,7 @@ const es: Copy = {
     supportHeading: "Soporte",
     supportBody: [
       "Escribe al soporte para obtener ayuda con la beta, barreras de accesibilidad o preguntas de privacidad. Incluye el modelo de iPhone, la versión de iOS y lo que esperabas que ocurriera.",
+      "El soporte no puede dar acceso a la beta. El acceso está limitado a probadores invitados.",
       "Nunca envíes contraseñas, contraseñas de aplicación ni el contenido de correos reales. No las pediremos.",
     ],
     supportEmailLabel: "Escribir al soporte de OrationMail",
