@@ -35,22 +35,12 @@ const sections = [
   description={t.privacy.description}
 >
   <section class="page-hero" aria-labelledby="page-title">
-    <div class="shell page-hero__inner">
+    <div class="shell page-hero__inner page-hero__inner--single">
       <div>
         <p class="eyebrow">{t.privacy.eyebrow}</p>
         <h1 id="page-title">{t.privacy.h1}</h1>
         <p class="page-hero__lede">{t.privacy.lede}</p>
         <p class="updated">{t.privacy.updated}</p>
-      </div>
-
-      <div class="page-hero__aside">
-        <div class="status">
-          <span class="status__label">{t.privacy.supportHeading}</span>
-        </div>
-        <p class="status__body">{t.privacy.supportResponse}</p>
-        <a class="button button--secondary" href={supportMailto}>
-          {t.common.emailSupport}
-        </a>
       </div>
     </div>
   </section>
@@ -143,13 +133,6 @@ const sections = [
           </ul>
         </nav>
 
-        <div class="side-card support-card">
-          <h2>{t.privacy.supportHeading}</h2>
-          <p>{t.privacy.supportResponse}</p>
-          <a class="button" href={supportMailto}>
-            {t.common.emailSupport}
-          </a>
-        </div>
       </aside>
     </div>
   </div>

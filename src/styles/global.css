@@ -1036,6 +1036,10 @@ a.pill:hover {
   gap: 2rem 4rem;
 }
 
+.page-hero__inner--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .page-hero h1 {
   max-width: 16ch;
 }

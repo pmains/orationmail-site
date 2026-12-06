@@ -366,12 +366,11 @@ const en: Copy = {
       "The site uses system fonts and does not load third-party scripts, fonts, or trackers.",
     ],
     sovereignHeading: "Sovereign AI. Your data stays yours.",
-    sovereignBody:
-      "OrationMail uses sovereign AI: the intelligence that reads and answers your email runs on infrastructure we control. We keep your email data on our servers.",
+    sovereignBody: "OrationMail uses sovereign AI to read and answer your email.",
     sovereignPoints: [
-      "Your email and personal data are never shared with Microsoft, Google, Amazon, or any other company.",
-      "You can ask us to delete your data at any time.",
-      "We respect your right to be forgotten.",
+      "The AI runs on infrastructure we control, not a third-party AI cloud.",
+      "Your email and personal data stay on our servers.",
+      "They are never shared with Microsoft, Google, Amazon, or any other company.",
     ],
     betaHeading: "The private beta",
     betaBody: [
@@ -383,7 +382,7 @@ const en: Copy = {
     ],
     forgetHeading: "Your right to be forgotten",
     forgetBody:
-      "Ask us to delete your data at any time. We will remove the data we hold for you and confirm when it is done.",
+      "We respect your right to be forgotten. Ask us to delete your data at any time, and we will remove the data we hold for you and confirm when it is done.",
     forgetCta: "Request data deletion",
     realMailHeading: "The real-mail pilot",
     realMailBody: [
@@ -393,14 +392,12 @@ const en: Copy = {
     dontHeading: "What we do not do",
     dontItems: [
       "We do not sell email or personal data.",
-      "We do not share your email or personal data with Microsoft, Google, Amazon, or any other company.",
       "We do not show ads in the beta.",
-      "We do not use analytics on this website.",
       "We never ask for your email password or app password by email.",
     ],
     supportHeading: "Contact",
     supportBody: [
-      "Email contact@orationmail.com for privacy questions, accessibility help, beta support, or data deletion requests. Include your iPhone model, iOS version, and what you expected to happen.",
+      "Email us for privacy questions, accessibility help, beta support, or data deletion requests. Include your iPhone model, iOS version, and what you expected to happen.",
       "Support cannot provide beta access. The beta is limited to invited testers.",
       "Never send passwords, app passwords, or real email contents. We will not ask for them.",
     ],
@@ -408,7 +405,7 @@ const en: Copy = {
     supportResponse: "We aim to reply within a few business days.",
     changesHeading: "Changes",
     changesBody:
-      "If this page changes, the updated date at the top will change too. Material changes to the beta will be called out in the beta guide.",
+      "We will update this page when our practices change. The date at the top shows the latest revision.",
   },
   footer: {
     tagline: "Voice-first email for iPhone.",
@@ -652,12 +649,11 @@ const es: Copy = {
       "El sitio usa fuentes del sistema y no carga scripts, fuentes ni rastreadores de terceros.",
     ],
     sovereignHeading: "IA soberana. Tus datos son tuyos.",
-    sovereignBody:
-      "OrationMail usa IA soberana: la inteligencia que lee y responde a tu correo se ejecuta en infraestructura que controlamos. Mantenemos los datos de tu correo en nuestros servidores.",
+    sovereignBody: "OrationMail usa IA soberana para leer y responder a tu correo.",
     sovereignPoints: [
-      "Tu correo y tus datos personales nunca se comparten con Microsoft, Google, Amazon ni ninguna otra empresa.",
-      "Puedes pedirnos que eliminemos tus datos en cualquier momento.",
-      "Respetamos tu derecho al olvido.",
+      "La IA se ejecuta en infraestructura que controlamos, no en una nube de IA de terceros.",
+      "Tu correo y tus datos personales se quedan en nuestros servidores.",
+      "Nunca se comparten con Microsoft, Google, Amazon ni ninguna otra empresa.",
     ],
     betaHeading: "La beta privada",
     betaBody: [
@@ -669,7 +665,7 @@ const es: Copy = {
     ],
     forgetHeading: "Tu derecho al olvido",
     forgetBody:
-      "Pídenos que eliminemos tus datos en cualquier momento. Eliminaremos los datos que tengamos sobre ti y confirmaremos cuándo se ha hecho.",
+      "Respetamos tu derecho al olvido. Pídenos que eliminemos tus datos en cualquier momento y eliminaremos los datos que tengamos sobre ti; confirmaremos cuándo se ha hecho.",
     forgetCta: "Solicitar eliminación de datos",
     realMailHeading: "El piloto con correo real",
     realMailBody: [
@@ -679,14 +675,12 @@ const es: Copy = {
     dontHeading: "Lo que no hacemos",
     dontItems: [
       "No vendemos correo ni datos personales.",
-      "No compartimos tu correo ni tus datos personales con Microsoft, Google, Amazon ni ninguna otra empresa.",
       "No mostramos anuncios en la beta.",
-      "No usamos analíticas en este sitio web.",
       "Nunca pedimos tu contraseña de correo ni tu contraseña de aplicación por correo electrónico.",
     ],
     supportHeading: "Contacto",
     supportBody: [
-      "Escribe a contact@orationmail.com para preguntas de privacidad, ayuda de accesibilidad, soporte de la beta o solicitudes de eliminación de datos. Incluye el modelo de iPhone, la versión de iOS y lo que esperabas que ocurriera.",
+      "Escríbenos para preguntas de privacidad, ayuda de accesibilidad, soporte de la beta o solicitudes de eliminación de datos. Incluye el modelo de iPhone, la versión de iOS y lo que esperabas que ocurriera.",
       "El soporte no puede dar acceso a la beta. El acceso está limitado a probadores invitados.",
       "Nunca envíes contraseñas, contraseñas de aplicación ni el contenido de correos reales. No las pediremos.",
     ],
@@ -694,7 +688,7 @@ const es: Copy = {
     supportResponse: "Intentamos responder en unos días hábiles.",
     changesHeading: "Cambios",
     changesBody:
-      "Si esta página cambia, también cambiará la fecha de actualización de arriba. Los cambios importantes en la beta se avisarán en la guía de la beta.",
+      "Actualizaremos esta página cuando cambien nuestras prácticas. La fecha de arriba muestra la última revisión.",
   },
   footer: {
     tagline: "Correo por voz para iPhone.",
