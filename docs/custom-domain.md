@@ -1,10 +1,16 @@
 # Custom domain: orationmail.com
 
+**Status: live.** `https://orationmail.com/` and `https://www.orationmail.com/`
+serve the site from GitHub Pages with an enforced Let's Encrypt certificate
+(cut over 2026-12-05). `pmains.github.io/orationmail-site/` now redirects to the
+apex. The steps below are kept as the record of how it was done, plus the
+Cloudflare alternative if the site ever moves.
+
 The site is a plain static build, so any static host can serve it at the apex
 domain. This document covers the GitHub Pages path (fastest, no new accounts)
 and the Cloudflare Pages alternative.
 
-## Current DNS state (checked 2026-12-05)
+## DNS before the cutover (2026-12-05)
 
 | Record | Value | Notes |
 | --- | --- | --- |
@@ -18,7 +24,11 @@ and the Cloudflare Pages alternative.
 | `www` | none | To be added. |
 | DKIM / DMARC | none published | Optional hardening for mail; separate task. |
 
-The apex TTL is 15 seconds, so DNS changes take effect almost immediately.
+After cutover the apex resolves to GitHub's four `A` and four `AAAA` records,
+`www` is a `CNAME` to `pmains.github.io`, SPF and MX are unchanged, and the
+`replit-verify` TXT was removed. Namecheap's Automatic TTL is 30 minutes, so
+public resolvers can serve the old address for up to that long (negative
+caching of the previously empty `www` name can take about an hour).
 
 ## Option A — GitHub Pages custom domain (recommended first step)
 
@@ -61,7 +71,7 @@ dig +short orationmail.com A
 dig +short www.orationmail.com
 ```
 
-### 2. Tell GitHub Pages about the domain and rebuild from the root
+### 2. Tell GitHub Pages about the domain and rebuild from the root (done)
 
 ```sh
 gh api -X PUT repos/pmains/orationmail-site/pages \

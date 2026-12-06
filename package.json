@@ -14,6 +14,7 @@
     "test:a11y": "playwright test",
     "test": "npm run build && playwright test",
     "validate:html": "html-validate \"dist/**/*.html\"",
+    "verify:domain": "LIVE_DOMAIN=1 playwright test tests/live-domain.spec.ts",
     "deploy:cloudflare": "wrangler pages deploy dist --project-name orationmail"
   },
   "dependencies": {

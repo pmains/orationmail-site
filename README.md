@@ -3,7 +3,7 @@
 A small, static, bilingual marketing site for **OrationMail**, a voice-first
 email assistant for iPhone.
 
-**Live demo:** <https://pmains.github.io/orationmail-site/>
+**Live site:** <https://orationmail.com/>
 **Source:** <https://github.com/pmains/orationmail-site> Built with [Astro](https://astro.build/) and
 deployed as plain HTML, CSS, and a tiny amount of inline SVG. There is no
 JavaScript, no login, no analytics, and no live backend dependency.
@@ -132,10 +132,14 @@ publishes the site to GitHub Pages on every push to `main`. For a project site,
 the workflow computes `BASE_PATH` from the repository name automatically and
 sets `SITE_URL` to `https://<owner>.github.io`.
 
-For the custom domain, set the repository variables `SITE_URL` and `BASE_PATH`
-and add the apex domain in **Settings → Pages**. Exact DNS records, ordering,
-and verification commands are in
+Production runs at <https://orationmail.com/> from the repository variables
+`SITE_URL=https://orationmail.com` and `BASE_PATH=/`. Without those variables the
+workflow falls back to the `/orationmail-site/` project-site path, which is
+useful for a fork. DNS records, ordering, and the Cloudflare alternative are in
 [`docs/custom-domain.md`](docs/custom-domain.md).
+
+Run `npm run verify:domain` to check the live domain end to end (status codes,
+axe, canonical URLs, no legacy base-path links).
 
 Enable **Settings → Pages → Build and deployment → Source: GitHub Actions** once
 for the repository.
