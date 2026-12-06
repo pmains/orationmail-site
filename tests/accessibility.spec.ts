@@ -1,5 +1,11 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { isTestFlightLive } from "../src/config";
+
+const testFlightStatus = {
+  en: isTestFlightLive ? "Join the beta" : "Coming soon",
+  es: isTestFlightLive ? "Unirse a la beta" : "Próximamente",
+};
 
 type PageCase = {
   path: string;
@@ -14,14 +20,14 @@ const pageCases: PageCase[] = [
     path: "/",
     lang: "en",
     h1: "Find, hear, and reply to email by voice.",
-    status: "Coming soon",
+    status: testFlightStatus.en,
     name: "English home",
   },
   {
     path: "/beta/",
     lang: "en",
     h1: "Test OrationMail without risking real mail.",
-    status: "Coming soon",
+    status: testFlightStatus.en,
     name: "English beta",
   },
   {
@@ -35,14 +41,14 @@ const pageCases: PageCase[] = [
     path: "/es/",
     lang: "es",
     h1: "Encuentra, escucha y responde correos con la voz.",
-    status: "Próximamente",
+    status: testFlightStatus.es,
     name: "Spanish home",
   },
   {
     path: "/es/beta/",
     lang: "es",
     h1: "Prueba OrationMail sin arriesgar tu correo real.",
-    status: "Próximamente",
+    status: testFlightStatus.es,
     name: "Spanish beta",
   },
   {
@@ -116,18 +122,22 @@ test("homepage uses the required examples and three steps", async ({ page }) => 
   await expect(body).toContainText("Reply");
 });
 
-test("TestFlight is not linked until an approved URL is configured", async ({
+test(`TestFlight link state is ${isTestFlightLive ? "live" : "coming soon"}`, async ({
   page,
 }) => {
   for (const path of ["/", "/beta/", "/es/", "/es/beta/"]) {
     await page.goto(path);
-    const externalLinks = await page.locator('a[href^="http"]').count();
-    expect(externalLinks, `Unexpected external link on ${path}`).toBe(0);
-
-    const testFlightCtas = await page
-      .getByRole("link", { name: /join the beta|unirse a la beta/i })
+    const testFlightLinks = await page
+      .locator('a[href^="https://testflight.apple.com"]')
       .count();
-    expect(testFlightCtas, `Unexpected TestFlight CTA on ${path}`).toBe(0);
+
+    if (isTestFlightLive) {
+      expect(testFlightLinks, `Missing TestFlight link on ${path}`).toBe(1);
+    } else {
+      expect(testFlightLinks, `Unexpected TestFlight link on ${path}`).toBe(0);
+      const externalLinks = await page.locator('a[href^="http"]').count();
+      expect(externalLinks, `Unexpected external link on ${path}`).toBe(0);
+    }
   }
 });
 
