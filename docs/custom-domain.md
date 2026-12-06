@@ -45,7 +45,12 @@ Namecheap → Domain List → `orationmail.com` → **Advanced DNS**:
   - `2606:50c0:8001::153`
   - `2606:50c0:8002::153`
   - `2606:50c0:8003::153`
-- Add `CNAME Record`, host `www`, value `pmains.github.io.`, TTL Automatic.
+- Add `CNAME Record`, host `www`, value `pmains.github.io`, TTL Automatic.
+
+A CNAME target is a **hostname only**: no `https://`, no trailing path, no port.
+`pmains.github.io/orationmail-site` is invalid — DNS would read the whole string
+as the hostname and the record would fail. The `/orationmail-site/` part is a
+path on GitHub's server, not part of the DNS name.
 - Leave every MX, SPF, and `mail` record exactly as it is.
 - Remove any `URL Redirect Record` on host `@`, if one exists.
 
