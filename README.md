@@ -1,7 +1,10 @@
 # OrationMail website
 
 A small, static, bilingual marketing site for **OrationMail**, a voice-first
-email assistant for iPhone. Built with [Astro](https://astro.build/) and
+email assistant for iPhone.
+
+**Live demo:** <https://pmains.github.io/orationmail-site/>
+**Source:** <https://github.com/pmains/orationmail-site> Built with [Astro](https://astro.build/) and
 deployed as plain HTML, CSS, and a tiny amount of inline SVG. There is no
 JavaScript, no login, no analytics, and no live backend dependency.
 

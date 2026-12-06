@@ -28,6 +28,7 @@ npm run validate:html
 | Required English/Spanish copy and examples | Pass |
 | TestFlight remains unlinked while URL is empty | Pass |
 | Gmail, Hotmail, and AOL absent from provider content | Pass |
+| Live GitHub Pages deployment, six pages, axe WCAG 2.2 AA | Pass |
 
 The Playwright suite covers:
 
