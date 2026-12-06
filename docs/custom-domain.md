@@ -107,9 +107,48 @@ npx wrangler login
 npm run deploy:cloudflare
 ```
 
-## Future API subdomain
+## Can the apex be a CNAME?
 
-`api.orationmail.com` is intentionally not part of this static site. When the
-backend is ready, add a DNS record that points at the Tailscale-routed device
-(for example a `CNAME` to its `*.ts.net` name, or an `A` record to a Tailscale
-address). Keep it out of this repository.
+No. A `CNAME` cannot coexist with other records at the same name, and the apex
+already carries `MX` and SPF `TXT` records. Publishing an apex `CNAME` would
+break mail. Namecheap states this explicitly: do not create a `CNAME` for the
+bare `@` host, because it can affect MX delivery.
+
+Two valid apex options:
+
+- Four `A` records plus four `AAAA` records (listed above), or
+- One `ALIAS` record for `@` pointing at `pmains.github.io`. `ALIAS` is a
+  Namecheap-supported flattening record that *can* coexist with MX and follows
+  GitHub's IP changes for you.
+
+Subdomains are unaffected either way. `app`, `api`, and `www` can each be a
+normal `CNAME` while the apex stays on `A`/`ALIAS` records.
+
+## Subdomains served through Tailscale
+
+DNS is fine with `app.orationmail.com CNAME <device>.<tailnet>.ts.net`. The
+problem is on the Tailscale side, not in DNS:
+
+- **Funnel** can only serve DNS names inside your tailnet's own domain
+  (`<tailnet>.ts.net`). A request for `app.orationmail.com` arrives with a
+  different SNI and `Host`, so the Funnel relay has no route for it, and the
+  `*.ts.net` certificate would not match the custom name.
+- **Serve** (tailnet-only) has the same naming restriction.
+
+So a bare `CNAME` to a `*.ts.net` name is not enough for a public custom
+hostname. Workable patterns:
+
+1. **Cloudflare Tunnel** on the application host. Create a tunnel, then point
+   `app.orationmail.com` at `<tunnel-id>.cfargotunnel.com`. Cloudflare issues the
+   certificate for the custom name and the tunnel reaches the app over an
+   outbound connection, so no inbound ports are opened. Requires the zone on
+   Cloudflare.
+2. **A small public reverse proxy** (Caddy, nginx) that holds a certificate
+   for `app.orationmail.com` and proxies over Tailscale to the device's
+   `100.x.y.z` address. Same idea, one more machine to run.
+3. **Accept the `*.ts.net` URL** for the app and use `orationmail.com` only for
+   the marketing site. Simplest, and it keeps the public site and the app fully
+   independent.
+
+Whatever the choice, keep `api`/`app` records out of this repository's build
+configuration; the static site must never depend on the backend being awake.
