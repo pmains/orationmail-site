@@ -134,6 +134,44 @@ test("beta pages lead with product and an invite-only boundary", async ({
   }
 });
 
+test("privacy pages state sovereign AI and deletion commitments", async ({
+  page,
+}) => {
+  const cases = [
+    {
+      path: "/privacy/",
+      terms: [
+        "sovereign ai",
+        "microsoft, google, amazon",
+        "never shared",
+        "right to be forgotten",
+        "contact@orationmail.com",
+      ],
+    },
+    {
+      path: "/es/privacidad/",
+      terms: [
+        "ia soberana",
+        "microsoft, google, amazon",
+        "nunca se comparten",
+        "derecho al olvido",
+        "contact@orationmail.com",
+      ],
+    },
+  ];
+
+  for (const item of cases) {
+    await page.goto(item.path);
+    const body = (await page.locator("body").innerText()).toLowerCase();
+    for (const term of item.terms) {
+      expect(body, `${item.path} should mention "${term}"`).toContain(term);
+    }
+    expect(
+      await page.locator('a[href^="mailto:contact@orationmail.com"]').count(),
+    ).toBeGreaterThan(0);
+  }
+});
+
 test("homepage uses the required examples and three steps", async ({ page }) => {
   await page.goto("/");
   const body = page.locator("body");

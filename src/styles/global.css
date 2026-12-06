@@ -1153,6 +1153,7 @@ a.pill:hover {
 .prose p,
 .prose li {
   color: var(--ink-soft);
+  overflow-wrap: anywhere;
 }
 
 .prose p + p {
@@ -1297,6 +1298,36 @@ a.pill:hover {
   background: var(--amber-soft);
   border: 1px solid #e3c88f;
   border-radius: var(--radius-sm);
+}
+
+.privacy-promise {
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(245, 195, 91, 0.16), transparent 22rem),
+    var(--green);
+  border-radius: var(--radius);
+  color: var(--cream);
+}
+
+.privacy-promise h2 {
+  color: var(--cream);
+}
+
+.privacy-promise p {
+  margin-block-start: 0.8rem;
+  color: #ddd5c6;
+}
+
+.privacy-promise .check-list {
+  margin-block-start: 1.1rem;
+}
+
+.privacy-promise .check-list li {
+  color: #f3eee3;
+}
+
+.privacy-promise .check-list svg {
+  color: var(--amber);
 }
 
 .callout p {

@@ -105,8 +105,14 @@ export type Copy = {
     updated: string;
     websiteHeading: string;
     websiteBody: string[];
+    sovereignHeading: string;
+    sovereignBody: string;
+    sovereignPoints: string[];
     betaHeading: string;
     betaBody: string[];
+    forgetHeading: string;
+    forgetBody: string;
+    forgetCta: string;
     realMailHeading: string;
     realMailBody: string[];
     dontHeading: string;
@@ -151,7 +157,7 @@ const en: Copy = {
   common: {
     comingSoon: "Coming soon",
     externalLink: "opens in a new tab",
-    emailSupport: "Email support",
+    emailSupport: "Email OrationMail",
     joinBeta: "Join the beta",
     onThisPage: "On this page",
   },
@@ -342,16 +348,16 @@ const en: Copy = {
     feedbackHeading: "Tester support",
     feedbackBody:
       "If you are an invited tester, tell us what worked, what got in the way, and whether you needed sighted help. Include your iPhone model and iOS version. We are not accepting beta access requests. Never send passwords, app passwords, or real email contents.",
-    feedbackCta: "Email support",
+    feedbackCta: "Email OrationMail",
     back: "Back to the homepage",
   },
   privacy: {
-    title: "Privacy and support — OrationMail",
+    title: "Privacy, sovereign AI, and support — OrationMail",
     description:
-      "How the OrationMail website and beta handle privacy, plus how to get support.",
+      "How OrationMail uses sovereign AI, keeps your data on its own servers, handles deletion requests, and provides support.",
     eyebrow: "Privacy and support",
     h1: "Plain-language privacy and support.",
-    lede: "This page covers the OrationMail demo website and the private beta. It does not describe a future public mail service.",
+    lede: "OrationMail uses sovereign AI to help you talk to your email. This page explains where your data lives, how to have it deleted, and how to reach us.",
     updated: "Last updated: December 5, 2026",
     websiteHeading: "This website",
     websiteBody: [
@@ -359,13 +365,26 @@ const en: Copy = {
       "It does not collect form submissions or email addresses. The hosting provider may process standard technical request logs under its own privacy policy.",
       "The site uses system fonts and does not load third-party scripts, fonts, or trackers.",
     ],
+    sovereignHeading: "Sovereign AI. Your data stays yours.",
+    sovereignBody:
+      "OrationMail uses sovereign AI: the intelligence that reads and answers your email runs on infrastructure we control. We keep your email data on our servers.",
+    sovereignPoints: [
+      "Your email and personal data are never shared with Microsoft, Google, Amazon, or any other company.",
+      "You can ask us to delete your data at any time.",
+      "We respect your right to be forgotten.",
+    ],
     betaHeading: "The private beta",
     betaBody: [
       "The beta is invitation-only. There is no public sign-up, and we are not accepting access requests.",
       "Invited testers use a separate test setup provided with their invitation. It is not a public mailbox service, and practice replies are not delivered to real people.",
       "You do not need to connect a real email account for the beta.",
+      "Beta test data is handled under the same privacy commitments described on this page.",
       "TestFlight invites and app distribution are handled by Apple. Apple’s privacy policy applies to TestFlight.",
     ],
+    forgetHeading: "Your right to be forgotten",
+    forgetBody:
+      "Ask us to delete your data at any time. We will remove the data we hold for you and confirm when it is done.",
+    forgetCta: "Request data deletion",
     realMailHeading: "The real-mail pilot",
     realMailBody: [
       "The separate real-mail pilot is read-only and supports Private Email only. It is not the private beta described on this site.",
@@ -374,17 +393,18 @@ const en: Copy = {
     dontHeading: "What we do not do",
     dontItems: [
       "We do not sell email or personal data.",
+      "We do not share your email or personal data with Microsoft, Google, Amazon, or any other company.",
       "We do not show ads in the beta.",
       "We do not use analytics on this website.",
       "We never ask for your email password or app password by email.",
     ],
-    supportHeading: "Support",
+    supportHeading: "Contact",
     supportBody: [
-      "Email support for help with the beta, accessibility barriers, or privacy questions. Include your iPhone model, iOS version, and what you expected to happen.",
+      "Email contact@orationmail.com for privacy questions, accessibility help, beta support, or data deletion requests. Include your iPhone model, iOS version, and what you expected to happen.",
       "Support cannot provide beta access. The beta is limited to invited testers.",
       "Never send passwords, app passwords, or real email contents. We will not ask for them.",
     ],
-    supportEmailLabel: "Email OrationMail support",
+    supportEmailLabel: "Email OrationMail",
     supportResponse: "We aim to reply within a few business days.",
     changesHeading: "Changes",
     changesBody:
@@ -423,7 +443,7 @@ const es: Copy = {
   common: {
     comingSoon: "Próximamente",
     externalLink: "se abre en una pestaña nueva",
-    emailSupport: "Escribir al soporte",
+    emailSupport: "Escribir a OrationMail",
     joinBeta: "Unirse a la beta",
     onThisPage: "En esta página",
   },
@@ -614,16 +634,16 @@ const es: Copy = {
     feedbackHeading: "Soporte para probadores",
     feedbackBody:
       "Si eres probador invitado, cuéntanos qué funcionó, qué te estorbó y si necesitaste ayuda de una persona vidente. Incluye el modelo de iPhone y la versión de iOS. No aceptamos solicitudes de acceso a la beta. Nunca envíes contraseñas, contraseñas de aplicación ni el contenido de correos reales.",
-    feedbackCta: "Escribir al soporte",
+    feedbackCta: "Escribir a OrationMail",
     back: "Volver al inicio",
   },
   privacy: {
-    title: "Privacidad y soporte — OrationMail",
+    title: "Privacidad, IA soberana y soporte — OrationMail",
     description:
-      "Cómo tratan la privacidad el sitio y la beta de OrationMail, y cómo obtener soporte.",
+      "Cómo OrationMail usa IA soberana, mantiene tus datos en sus propios servidores, gestiona las solicitudes de eliminación y ofrece soporte.",
     eyebrow: "Privacidad y soporte",
     h1: "Privacidad y soporte en lenguaje claro.",
-    lede: "Esta página cubre el sitio de demostración de OrationMail y la beta privada. No describe un futuro servicio público de correo.",
+    lede: "OrationMail usa IA soberana para ayudarte a hablar con tu correo. Esta página explica dónde están tus datos, cómo pedir que se eliminen y cómo contactarnos.",
     updated: "Última actualización: 5 de diciembre de 2026",
     websiteHeading: "Este sitio web",
     websiteBody: [
@@ -631,13 +651,26 @@ const es: Copy = {
       "No recopila formularios ni direcciones de correo. El proveedor de alojamiento puede procesar registros técnicos estándar de solicitudes según su propia política de privacidad.",
       "El sitio usa fuentes del sistema y no carga scripts, fuentes ni rastreadores de terceros.",
     ],
+    sovereignHeading: "IA soberana. Tus datos son tuyos.",
+    sovereignBody:
+      "OrationMail usa IA soberana: la inteligencia que lee y responde a tu correo se ejecuta en infraestructura que controlamos. Mantenemos los datos de tu correo en nuestros servidores.",
+    sovereignPoints: [
+      "Tu correo y tus datos personales nunca se comparten con Microsoft, Google, Amazon ni ninguna otra empresa.",
+      "Puedes pedirnos que eliminemos tus datos en cualquier momento.",
+      "Respetamos tu derecho al olvido.",
+    ],
     betaHeading: "La beta privada",
     betaBody: [
       "La beta es solo por invitación. No hay registro público y no aceptamos solicitudes de acceso.",
       "Los probadores invitados usan un entorno de prueba separado que se proporciona con la invitación. No es un servicio público de correo y las respuestas de práctica no se entregan a personas reales.",
       "No necesitas conectar una cuenta de correo real para la beta.",
+      "Los datos de prueba de la beta se tratan con los mismos compromisos de privacidad que se describen en esta página.",
       "Las invitaciones y la distribución por TestFlight las gestiona Apple. Se aplica la política de privacidad de Apple.",
     ],
+    forgetHeading: "Tu derecho al olvido",
+    forgetBody:
+      "Pídenos que eliminemos tus datos en cualquier momento. Eliminaremos los datos que tengamos sobre ti y confirmaremos cuándo se ha hecho.",
+    forgetCta: "Solicitar eliminación de datos",
     realMailHeading: "El piloto con correo real",
     realMailBody: [
       "El piloto separado con correo real es de solo lectura y solo admite Private Email. No es la beta privada que se describe en este sitio.",
@@ -646,17 +679,18 @@ const es: Copy = {
     dontHeading: "Lo que no hacemos",
     dontItems: [
       "No vendemos correo ni datos personales.",
+      "No compartimos tu correo ni tus datos personales con Microsoft, Google, Amazon ni ninguna otra empresa.",
       "No mostramos anuncios en la beta.",
       "No usamos analíticas en este sitio web.",
       "Nunca pedimos tu contraseña de correo ni tu contraseña de aplicación por correo electrónico.",
     ],
-    supportHeading: "Soporte",
+    supportHeading: "Contacto",
     supportBody: [
-      "Escribe al soporte para obtener ayuda con la beta, barreras de accesibilidad o preguntas de privacidad. Incluye el modelo de iPhone, la versión de iOS y lo que esperabas que ocurriera.",
+      "Escribe a contact@orationmail.com para preguntas de privacidad, ayuda de accesibilidad, soporte de la beta o solicitudes de eliminación de datos. Incluye el modelo de iPhone, la versión de iOS y lo que esperabas que ocurriera.",
       "El soporte no puede dar acceso a la beta. El acceso está limitado a probadores invitados.",
       "Nunca envíes contraseñas, contraseñas de aplicación ni el contenido de correos reales. No las pediremos.",
     ],
-    supportEmailLabel: "Escribir al soporte de OrationMail",
+    supportEmailLabel: "Escribir a OrationMail",
     supportResponse: "Intentamos responder en unos días hábiles.",
     changesHeading: "Cambios",
     changesBody:

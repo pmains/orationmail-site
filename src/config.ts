@@ -7,7 +7,7 @@
  */
 export const siteConfig = {
   name: "OrationMail",
-  supportEmail: "support@orationmail.com",
+  supportEmail: "contact@orationmail.com",
   testFlightInviteUrl: "",
   supportedProviders: ["Private Email"],
 } as const;

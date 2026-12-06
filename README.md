@@ -166,5 +166,9 @@ project. Do not add backend hostnames, test addresses, or credentials here.
 - System fonts only.
 - The site makes no outbound requests at runtime.
 - The hosting provider may keep standard request logs under its own policy.
-- The support address is configured in `src/config.ts`; confirm the mailbox is
-  monitored before a public launch.
+- Public privacy copy states the sovereign-AI commitment, that email data stays
+  on OrationMail servers, that it is never shared with Microsoft, Google, Amazon
+  or any other company, and that users can request deletion under the right to
+  be forgotten. Copy lives in `src/i18n/copy.ts`.
+- The contact address is **contact@orationmail.com**, configured in
+  `src/config.ts`; confirm the mailbox is monitored before a public launch.
