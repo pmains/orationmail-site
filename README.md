@@ -65,6 +65,22 @@ created. After Apple approves the public invite link, paste the exact `https://`
 URL here. The homepage badge, beta hero status, and beta sidebar all update from
 that one value. A non-HTTPS value fails the build.
 
+## Logo and brand assets
+
+The supplied OrationMail mark is preserved as both vector and raster assets:
+
+- `public/brand/logo.svg` — primary dark-green vector on a transparent background.
+- `public/brand/logo-inverse.svg` — cream vector for dark backgrounds.
+- `public/brand/logo-64.png`, `logo-192.png`, `logo-512.png`, `logo-1024.png` — scaled transparent PNGs.
+- `public/brand/logo-inverse-512.png` — inverse PNG.
+- `public/favicon.svg`, `favicon-32.png`, `favicon-16.png`, and `apple-touch-icon.png` — product icons.
+- `assets/orationmail-logo-source.png` — the original supplied artwork.
+
+The header and footer use the vector inline with `fill="currentColor"`, so the mark
+is dark green on the light header and cream on the dark footer. If the artwork
+changes, replace `src/components/BrandMark.astro` and the files in
+`public/brand/` together.
+
 ## Supported providers
 
 The configured real-mail pilot supports **Private Email** only. Gmail, Hotmail,

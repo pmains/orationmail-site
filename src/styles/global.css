@@ -240,10 +240,9 @@ main:target {
 }
 
 .brand__mark {
-  width: 2.15rem;
-  height: 2.15rem;
+  width: min(3rem, 12vw);
+  height: min(3rem, 12vw);
   flex: none;
-  --mark-line: var(--paper);
 }
 
 .header__tools {
@@ -1335,7 +1334,6 @@ a.pill:hover {
 
 .footer__brand .brand {
   color: var(--cream);
-  --mark-line: var(--green);
 }
 
 .footer__brand p {
